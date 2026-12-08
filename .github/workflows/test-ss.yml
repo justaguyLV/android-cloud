@@ -79,10 +79,12 @@ jobs:
           echo "=== pull ssmod.log if present ==="
           adb pull /storage/emulated/0/Android/data/com.kiloo.subwaysurf/files/ssmod.log ssmod.log 2>&1 || echo "no ssmod.log yet"
 
-      - name: Save results to release
+      - name: Save results to release (in this repo, default token)
         if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           touch full_logcat.txt install.log launch.log
           [ -f ssmod.log ] || touch ssmod.log
-          gh release delete ss-test --yes --cleanup-tag --repo justaguyLV/game-mod-menus || true
-          gh release create ss-test full_logcat.txt install.log launch.log ssmod.log --repo justaguyLV/game-mod-menus --title "Subway Surfers menu - QEMU test run" --notes "logcat + install log + any pulled ssmod.log from the Frida script"
+          gh release delete ss-test --yes --cleanup-tag || true
+          gh release create ss-test full_logcat.txt install.log launch.log ssmod.log --title "Subway Surfers menu - QEMU test run" --notes "logcat + install log + any pulled ssmod.log from the Frida script"
