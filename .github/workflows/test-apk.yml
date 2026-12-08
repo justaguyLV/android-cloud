@@ -1,0 +1,100 @@
+name: Test APK on QEMU (ARM translation)
+on:
+  workflow_dispatch:
+    inputs:
+      apk_release:
+        description: "release tag in game-mod-menus to pull APK from"
+        default: "am-frida"
+permissions:
+  contents: write
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+          ls -l /dev/kvm
+
+      - name: Free disk space
+        run: |
+          sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/.ghcup /usr/local/share/boost /usr/share/swift /usr/local/julia* /opt/hostedtoolcache/CodeQL /usr/local/share/powershell /opt/microsoft || true
+          df -h /
+
+      - name: Install Android image + create AVD
+        run: |
+          SDK="${ANDROID_SDK_ROOT:-$ANDROID_HOME}"
+          SM="$SDK/cmdline-tools/latest/bin/sdkmanager"
+          yes | "$SM" --sdk_root="$SDK" --licenses > /dev/null 2>&1 || true
+          yes | "$SM" --sdk_root="$SDK" --install \
+            "emulator" "platform-tools" \
+            "system-images;android-30;google_apis_playstore;x86_64" > /dev/null 2>&1
+          export ANDROID_AVD_HOME="$HOME/.android/avd"
+          mkdir -p "$ANDROID_AVD_HOME"
+          echo "no" | "$SDK/cmdline-tools/latest/bin/avdmanager" create avd \
+            -n test -k "system-images;android-30;google_apis_playstore;x86_64" \
+            -d pixel_2 --force
+          CFG="$ANDROID_AVD_HOME/test.avd/config.ini"
+          sed -i '/^hw.ramSize/d;/^hw.gpu/d;/^disk.dataPartition/d' "$CFG"
+          cat >> "$CFG" <<CFG
+          hw.ramSize=4096
+          hw.gpu.enabled=yes
+          hw.gpu.mode=swiftshader_indirect
+          disk.dataPartition.size=8G
+          CFG
+          echo "SDK=$SDK" >> "$GITHUB_ENV"
+          echo "ANDROID_AVD_HOME=$ANDROID_AVD_HOME" >> "$GITHUB_ENV"
+
+      - name: Start emulator
+        run: |
+          nohup "$SDK/emulator/emulator" \
+            -avd test -no-window -no-snapshot -no-audio -no-boot-anim \
+            -gpu swiftshader_indirect -memory 4096 -cores 4 \
+            -no-metrics > emu.log 2>&1 &
+          export PATH="$SDK/platform-tools:$PATH"
+          echo "PATH=$SDK/platform-tools:$PATH" >> "$GITHUB_ENV"
+          sleep 15
+          timeout 240 adb wait-for-device
+          for i in $(seq 1 90); do
+            [ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = "1" ] && break
+            sleep 3
+          done
+          adb shell getprop ro.product.cpu.abilist
+          echo "booted"
+
+      - name: Download APK from game-mod-menus
+        run: |
+          AID=$(curl -s -H "Authorization: Bearer $GH_TOKEN" \
+            https://api.github.com/repos/justaguyLV/game-mod-menus/releases/tags/${{ inputs.apk_release }} \
+            | python3 -c "import sys,json;print([a['id'] for a in json.load(sys.stdin)['assets'] if a['name'].endswith('.apk')][0])")
+          curl -sL -H "Authorization: Bearer $GH_TOKEN" \
+            -H "Accept: application/octet-stream" \
+            -o test.apk https://api.github.com/repos/justaguyLV/game-mod-menus/releases/assets/$AID
+          ls -lh test.apk; file test.apk
+
+      - name: Install, launch, capture logcat
+        run: |
+          adb logcat -c
+          echo "=== installing ==="
+          adb install -r test.apk 2>&1 | tee install.log
+          sleep 3
+          echo "=== launching ==="
+          adb shell am start -n com.alightcreative.motion/com.alightcreative.app.motion.activities.SplashActivity || \
+          adb shell monkey -p com.alightcreative.motion 1 || true
+          sleep 25
+          echo "=== logcat ==="
+          adb logcat -d > full_logcat.txt 2>&1
+          grep -E "FATAL|AndroidRuntime|art |DEBUG|libc|signal |dlopen|JNI|pairip|satriyaid|libx|frida|INSTALL" full_logcat.txt | head -120
+          echo "=== stack trace ==="
+          grep -A 60 "FATAL EXCEPTION" full_logcat.txt | head -120
+
+      - name: Save results to release
+        if: always()
+        run: |
+          gh release upload am-frida full_logcat.txt install.log --clobber \
+            --repo justaguyLV/game-mod-menus
+          wc -l full_logcat.txt
