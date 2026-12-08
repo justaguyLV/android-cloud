@@ -1,0 +1,91 @@
+name: Get APK Crash Logcat
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+  issues: write
+jobs:
+  logcat:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Free disk space
+        run: |
+          sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/.ghcup /usr/local/share/boost /usr/share/swift /usr/local/julia* /opt/hostedtoolcache/CodeQL /usr/local/share/powershell /opt/microsoft || true
+
+      - name: Binder kernel modules
+        run: |
+          set +e
+          sudo apt-get update -y -q
+          sudo apt-get install -y -q linux-modules-extra-$(uname -r) || true
+          sudo modprobe binder_linux devices="binder,hwbinder,vndbinder" || true
+          sudo modprobe ashmem_linux || true
+          which adb || sudo apt-get install -y adb
+
+      - name: Start Redroid Android 11
+        run: |
+          docker run -itd --rm --privileged --name redroid -p 5555:5555 \
+            redroid/redroid:11.0.0-latest \
+            androidboot.redroid_width=540 androidboot.redroid_height=960 \
+            androidboot.redroid_dpi=240 androidboot.redroid_fps=30 \
+            androidboot.redroid_gpu_mode=guest androidboot.use_memfd=true
+          adb start-server
+          echo "Waiting for boot..."
+          for i in $(seq 1 80); do
+            adb connect localhost:5555 >/dev/null 2>&1
+            BOOT=$(adb -s localhost:5555 shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')
+            [ "$BOOT" = "1" ] && { echo "Booted at $i"; break; }
+            sleep 3
+          done
+          adb -s localhost:5555 shell getprop ro.product.cpu.abilist
+          adb -s localhost:5555 shell getprop ro.build.version.release
+
+      - name: Download cracked APK
+        run: |
+          curl -sL -H "Authorization: Bearer $GH_TOKEN" \
+            -H "Accept: application/octet-stream" \
+            "$(curl -sS -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
+              https://api.github.com/repos/justaguyLV/game-mod-menus/releases/tags/am-cracked \
+              | python3 -c "import sys,json; [print(a['url']) for a in json.load(sys.stdin)['assets'] if 'FINAL' in a['name']]" \
+            )" -L -o AfterMotion.apk
+          ls -lh AfterMotion.apk
+
+      - name: Install APK + get crash logcat
+        run: |
+          ADB="adb -s localhost:5555"
+          
+          # تثبيت APK
+          echo "=== Installing ==="
+          $ADB install -r AfterMotion.apk 2>&1 | tee install.log
+          
+          # مسح logcat قديم
+          $ADB logcat -c
+          sleep 2
+          
+          # تشغيل التطبيق
+          echo "=== Launching ==="
+          $ADB shell am start -n com.alightcreative.motion/com.alightcreative.app.motion.activities.SplashActivity 2>&1 || \
+          $ADB shell monkey -p com.alightcreative.motion 1 2>&1 || true
+          
+          # انتظر 12 ثانية
+          sleep 12
+          
+          # جيب الـ logcat كامل
+          echo "=== FULL LOGCAT ==="
+          $ADB logcat -d 2>&1 > full_logcat.txt
+          
+          echo "=== CRASH / FATAL ==="
+          grep -E "FATAL|AndroidRuntime|art |DEBUG|libc |signal |Abort|dlopen|dlError|soinfo|JNI|pairip|strxid|satriyaid|dcc|alightcreative" full_logcat.txt | head -120
+          
+          echo "=== STACK TRACE ==="
+          grep -A 50 "FATAL EXCEPTION" full_logcat.txt | head -100
+
+      - name: Save logcat to release
+        if: always()
+        run: |
+          gh release upload am-cracked full_logcat.txt --clobber \
+            --repo justaguyLV/game-mod-menus || true
+          echo "Logcat saved"
+          wc -l full_logcat.txt
