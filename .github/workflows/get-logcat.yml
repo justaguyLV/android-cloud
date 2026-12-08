@@ -47,8 +47,8 @@ jobs:
           curl -sL -H "Authorization: Bearer $GH_TOKEN" \
             -H "Accept: application/octet-stream" \
             "$(curl -sS -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
-              https://api.github.com/repos/justaguyLV/game-mod-menus/releases/tags/am-cracked \
-              | python3 -c "import sys,json; [print(a['url']) for a in json.load(sys.stdin)['assets'] if 'FINAL' in a['name']]" \
+              https://api.github.com/repos/justaguyLV/game-mod-menus/releases/tags/am-frida \
+              | python3 -c "import sys,json; [print(a['url']) for a in json.load(sys.stdin)['assets'] if True]" \
             )" -L -o AfterMotion.apk
           ls -lh AfterMotion.apk
 
@@ -70,7 +70,7 @@ jobs:
           $ADB shell monkey -p com.alightcreative.motion 1 2>&1 || true
           
           # انتظر 12 ثانية
-          sleep 12
+          sleep 20
           
           # جيب الـ logcat كامل
           echo "=== FULL LOGCAT ==="
@@ -85,7 +85,7 @@ jobs:
       - name: Save logcat to release
         if: always()
         run: |
-          gh release upload am-cracked full_logcat.txt --clobber \
+          gh release upload am-frida full_logcat.txt --clobber \
             --repo justaguyLV/game-mod-menus || true
           echo "Logcat saved"
           wc -l full_logcat.txt
