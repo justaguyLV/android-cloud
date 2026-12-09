@@ -46,7 +46,6 @@ jobs:
           curl -sL -o SubwaySurfers_base_MOD.apk https://github.com/justaguyLV/game-mod-menus/releases/download/subway-mod/SubwaySurfers_base_MOD.apk
           curl -sL -o SubwaySurfers_armv7a_MOD.apk https://github.com/justaguyLV/game-mod-menus/releases/download/subway-mod/SubwaySurfers_armv7a_MOD.apk
           ls -lh SubwaySurfers_*.apk
-          file SubwaySurfers_*.apk
 
       - name: Install both as ONE split app (install-multiple)
         run: |
@@ -68,7 +67,11 @@ jobs:
           echo "=== FATAL / CRASH LINES ==="
           grep -E "FATAL|AndroidRuntime|signal|SIGSEGV|libc |Abort message|backtrace|tombstone|il2cpp|frida|kiloo|subwaysurf" full_logcat.txt | head -150
 
-      - name: Save logcat + install log to release
+      - name: Upload logcat as artifact (same repo, always works)
         if: always()
-        run: |
-          gh release upload subway-mod full_logcat.txt install.log --clobber --repo justaguyLV/game-mod-menus || true
+        uses: actions/upload-artifact@v4
+        with:
+          name: subway-crash-logs
+          path: |
+            full_logcat.txt
+            install.log
