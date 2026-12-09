@@ -1,1 +1,326 @@
-no logcat
+--------- beginning of system
+12-09 11:05:11.078   292   344 W PackageManager: Not removing non-existent package com.kiloo.subwaysurf
+--------- beginning of main
+12-09 11:05:11.657   143   670 I chatty  : uid=1040(mediaex) Binder:143_4 expire 288 lines
+12-09 11:05:11.657   143   670 E Utils   : did not find channel-count and/or sample-rate
+12-09 11:05:11.677  1145  1805 W ModernMediaScanner: Failed to apply ContentProviderOperation(type=insert uri=content://media/internal/file values={instance_id=null, compilation=null, disc_number=null, duration=5000, is_ringtone=1, album_artist=null, resolution=null, orientation=null, artist=pdx, author=null, height=null, is_drm=0, is_audiobook=0, date_modified=1716820733, writer=null, composer=null, datetaken=null, mime_type=audio/ogg, is_notification=0, bitrate=80000, cd_track_number=2d214aR2, xmp=[], year=null, _data=/system/product/media/audio/ringtones/hydra.ogg, _size=22962, album=ringtones, genre=null, is_alarm=0, title=Hydra, width=null, is_music=0, document_id=null, is_podcast=0, capture_framerate=null, num_tracks=1, original_document_id=null, media_type=2} exceptionAllowed)
+12-09 11:05:11.677  1145  1805 W ModernMediaScanner: android.database.sqlite.SQLiteConstraintException: UNIQUE constraint failed: files._data (code 2067 SQLITE_CONSTRAINT_UNIQUE)
+12-09 11:05:11.677  1145  1805 W ModernMediaScanner: 	at android.database.sqlite.SQLiteConnection.nativeExecuteForLastInsertedRowId(Native Method)
+12-09 11:05:11.677  1145  1805 W ModernMediaScanner: 	at android.database.sqlite.SQLiteConnection.executeForLastInsertedRowId(SQLiteConnection.java:938)
+12-09 11:05:11.677  1145  1805 W ModernMediaScanner: 	at android.database.sqlite.SQLiteSession.executeForLastInsertedRowId(SQLiteSession.java:790)
+12-09 11:05:11.677  1145  1805 W ModernMediaScanner: 	at android.database.sqlite.SQLiteStatement.executeInsert(SQLiteStatement.java:88)
+12-09 11:05:11.677  1145  1805 W ModernMediaScanner: 	at com.android.providers.media.util.DatabaseUtils.executeInsert(DatabaseUtils.java:457)
+12-09 11:05:11.677  1145  1805 W ModernMediaScanner: 	at com.android.providers.media.util.SQLiteQueryBuilder.insert(SQLiteQueryBuilder.java:598)
+12-09 11:05:11.677  1145  1805 W ModernMediaScanner: 	at com.android.providers.media.util.SQLiteQueryBuilder.lambda$insert$1(SQLiteQueryBuilder.java:562)
+12-09 11:05:11.677  1145  1805 W ModernMediaScanner: 	at com.android.providers.media.util.SQLiteQueryBuilder.lambda$insert$1$SQLiteQueryBuilder(Unknown Source:0)
+12-09 11:05:11.677  1145  1805 W ModernMediaScanner: 	at com.android.providers.media.util.-$$Lambda$SQLiteQueryBuilder$YklJ51_aF7j8568p4VYgJs-CWNI.apply(Unknown Source:6)
+12-09 11:05:11.677  1145  1805 W ModernMediaScanner: 	at com.android.providers.media.DatabaseHelper.runWithTransaction(DatabaseHelper.java:555)
+12-09 11:05:11.677  1145  1805 W ModernMediaScanner: 	at com.android.providers.media.util.SQLiteQueryBuilder.insert(SQLiteQueryBuilder.java:561)
+12-09 11:05:11.677  1145  1805 W ModernMediaScanner: 	at com.android.providers.media.MediaProvider.lambda$insertAllowingUpsert$14(MediaProvider.java:3105)
+12-09 11:05:11.677  1145  1805 W ModernMediaScanner: 	at com.android.providers.media.MediaProvider.lambda$insertAllowingUpsert$14$MediaProvider(Unknown Source:0)
+12-09 11:05:11.677  1145  1805 W ModernMediaScanner: 	at com.android.providers.media.-$$Lambda$MediaProvider$FjHWs2-fjgG761OzVFzdTX4EWZg.apply(Unknown Source:13)
+12-09 11:05:11.677  1145  1805 W ModernMediaScanner: 	at com.android.providers.media.DatabaseHelper.runWithTransaction(DatabaseHelper.java:555)
+12-09 11:05:11.677  1145  1805 W ModernMediaScanner: 	at com.android.providers.media.MediaProvider.insertAllowingUpsert(MediaProvider.java:3095)
+12-09 11:05:11.677  1145  1805 W ModernMediaScanner: 	at com.android.providers.media.MediaProvider.insertFile(MediaProvider.java:3077)
+12-09 11:05:11.677  1145  1805 W ModernMediaScanner: 	at com.android.providers.media.MediaProvider.insertInternal(MediaProvider.java:3521)
+12-09 11:05:11.677  1145  1805 W ModernMediaScanner: 	at com.android.providers.media.MediaProvider.insert(MediaProvider.java:3237)
+12-09 11:05:11.677  1145  1805 W ModernMediaScanner: 	at android.content.ContentProviderOperation.applyInternal(ContentProviderOperation.java:375)
+12-09 11:05:11.677  1145  1805 W ModernMediaScanner: 	at android.content.ContentProviderOperation.apply(ContentProviderOperation.java:347)
+12-09 11:05:11.677  1145  1805 W ModernMediaScanner: 	at android.content.ContentProvider.applyBatch(ContentProvider.java:2422)
+12-09 11:05:11.677  1145  1805 W ModernMediaScanner: 	at com.android.providers.media.MediaProvider.applyBatch(MediaProvider.java:3573)
+12-09 11:05:11.677  1145  1805 W ModernMediaScanner: 	at android.content.ContentProvider.applyBatch(ContentProvider.java:2413)
+12-09 11:05:11.677  1145  1805 W ModernMediaScanner: 	at android.content.ContentResolver.applyBatch(ContentResolver.java:2186)
+12-09 11:05:11.677  1145  1805 W ModernMediaScanner: 	at com.android.providers.media.scan.ModernMediaScanner$Scan.applyPending(ModernMediaScanner.java:699)
+12-09 11:05:11.677  1145  1805 W ModernMediaScanner: 	at com.android.providers.media.scan.ModernMediaScanner$Scan.maybeApplyPending(ModernMediaScanner.java:689)
+12-09 11:05:11.677  1145  1805 W ModernMediaScanner: 	at com.android.providers.media.scan.ModernMediaScanner$Scan.visitFile(ModernMediaScanner.java:649)
+12-09 11:05:11.677  1145  1805 W ModernMediaScanner: 	at com.android.providers.media.scan.ModernMediaScanner$Scan.visitFile(ModernMediaScanner.java:272)
+12-09 11:05:11.677  1145  1805 W ModernMediaScanner: 	at java.nio.file.Files.walkFileTree(Files.java:2670)
+12-09 11:05:11.677  1145  1805 W ModernMediaScanner: 	at java.nio.file.Files.walkFileTree(Files.java:2742)
+12-09 11:05:11.677  1145  1805 W ModernMediaScanner: 	at com.android.providers.media.scan.ModernMediaScanner$Scan.walkFileTree(ModernMediaScanner.java:366)
+12-09 11:05:11.677  1145  1805 W ModernMediaScanner: 	at com.android.providers.media.scan.ModernMediaScanner$Scan.run(ModernMediaScanner.java:329)
+12-09 11:05:11.677  1145  1805 W ModernMediaScanner: 	at com.android.providers.media.scan.ModernMediaScanner.scanDirectory(ModernMediaScanner.java:226)
+12-09 11:05:11.677  1145  1805 W ModernMediaScanner: 	at com.android.providers.media.MediaProvider.scanDirectory(MediaProvider.java:1092)
+12-09 11:05:11.677  1145  1805 W ModernMediaScanner: 	at com.android.providers.media.MediaService.onScanVolume(MediaService.java:148)
+12-09 11:05:11.677  1145  1805 W ModernMediaScanner: 	at com.android.providers.media.MediaService.onScanVolume(MediaService.java:117)
+12-09 11:05:11.677  1145  1805 W ModernMediaScanner: 	at com.android.providers.media.MediaService.onScanVolume(MediaService.java:108)
+12-09 11:05:11.677  1145  1805 W ModernMediaScanner: 	at com.android.providers.media.MediaService.onHandleWork(MediaService.java:71)
+12-09 11:05:11.677  1145  1805 W ModernMediaScanner: 	at androidx.core.app.JobIntentService$CommandProcessor.doInBackground(JobIntentService.java:391)
+12-09 11:05:11.677  1145  1805 W ModernMediaScanner: 	at androidx.core.app.JobIntentService$CommandProcessor.doInBackground(JobIntentService.java:382)
+12-09 11:05:11.677  1145  1805 W ModernMediaScanner: 	at android.os.AsyncTask$3.call(AsyncTask.java:394)
+12-09 11:05:11.677  1145  1805 W ModernMediaScanner: 	at java.util.concurrent.FutureTask.run(FutureTask.java:266)
+12-09 11:05:11.677  1145  1805 W ModernMediaScanner: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1167)
+12-09 11:05:11.677  1145  1805 W ModernMediaScanner: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:641)
+12-09 11:05:11.677  1145  1805 W ModernMediaScanner: 	at java.lang.Thread.run(Thread.java:923)
+12-09 11:05:11.682   143   670 E Utils   : did not find channel-count and/or sample-rate
+12-09 11:05:11.796   143   670 I chatty  : uid=1040(mediaex) Binder:143_4 identical 64 lines
+12-09 11:05:11.796   143   670 E Utils   : did not find channel-count and/or sample-rate
+12-09 11:05:11.813  1145  1805 W ModernMediaScanner: Failed to apply ContentProviderOperation(type=insert uri=content://media/internal/file values={instance_id=null, compilation=null, disc_number=null, duration=12800, is_ringtone=1, album_artist=null, resolution=null, orientation=null, artist=<unknown>, author=null, height=null, is_drm=0, is_audiobook=0, date_modified=1716820733, writer=null, composer=null, datetaken=null, mime_type=audio/ogg, is_notification=0, bitrate=112000, cd_track_number=null, xmp=[], year=null, _data=/system/product/media/audio/ringtones/UrsaMinor.ogg, _size=185005, album=ringtones, genre=null, is_alarm=0, title=UrsaMinor, width=null, is_music=0, document_id=null, is_podcast=0, capture_framerate=null, num_tracks=1, original_document_id=null, media_type=2} exceptionAllowed)
+12-09 11:05:11.813  1145  1805 W ModernMediaScanner: android.database.sqlite.SQLiteConstraintException: UNIQUE constraint failed: files._data (code 2067 SQLITE_CONSTRAINT_UNIQUE)
+12-09 11:05:11.813  1145  1805 W ModernMediaScanner: 	at android.database.sqlite.SQLiteConnection.nativeExecuteForLastInsertedRowId(Native Method)
+12-09 11:05:11.813  1145  1805 W ModernMediaScanner: 	at android.database.sqlite.SQLiteConnection.executeForLastInsertedRowId(SQLiteConnection.java:938)
+12-09 11:05:11.813  1145  1805 W ModernMediaScanner: 	at android.database.sqlite.SQLiteSession.executeForLastInsertedRowId(SQLiteSession.java:790)
+12-09 11:05:11.813  1145  1805 W ModernMediaScanner: 	at android.database.sqlite.SQLiteStatement.executeInsert(SQLiteStatement.java:88)
+12-09 11:05:11.813  1145  1805 W ModernMediaScanner: 	at com.android.providers.media.util.DatabaseUtils.executeInsert(DatabaseUtils.java:457)
+12-09 11:05:11.813  1145  1805 W ModernMediaScanner: 	at com.android.providers.media.util.SQLiteQueryBuilder.insert(SQLiteQueryBuilder.java:598)
+12-09 11:05:11.813  1145  1805 W ModernMediaScanner: 	at com.android.providers.media.util.SQLiteQueryBuilder.lambda$insert$1(SQLiteQueryBuilder.java:562)
+12-09 11:05:11.813  1145  1805 W ModernMediaScanner: 	at com.android.providers.media.util.SQLiteQueryBuilder.lambda$insert$1$SQLiteQueryBuilder(Unknown Source:0)
+12-09 11:05:11.813  1145  1805 W ModernMediaScanner: 	at com.android.providers.media.util.-$$Lambda$SQLiteQueryBuilder$YklJ51_aF7j8568p4VYgJs-CWNI.apply(Unknown Source:6)
+12-09 11:05:11.813  1145  1805 W ModernMediaScanner: 	at com.android.providers.media.DatabaseHelper.runWithTransaction(DatabaseHelper.java:555)
+12-09 11:05:11.813  1145  1805 W ModernMediaScanner: 	at com.android.providers.media.util.SQLiteQueryBuilder.insert(SQLiteQueryBuilder.java:561)
+12-09 11:05:11.813  1145  1805 W ModernMediaScanner: 	at com.android.providers.media.MediaProvider.lambda$insertAllowingUpsert$14(MediaProvider.java:3105)
+12-09 11:05:11.813  1145  1805 W ModernMediaScanner: 	at com.android.providers.media.MediaProvider.lambda$insertAllowingUpsert$14$MediaProvider(Unknown Source:0)
+12-09 11:05:11.813  1145  1805 W ModernMediaScanner: 	at com.android.providers.media.-$$Lambda$MediaProvider$FjHWs2-fjgG761OzVFzdTX4EWZg.apply(Unknown Source:13)
+12-09 11:05:11.813  1145  1805 W ModernMediaScanner: 	at com.android.providers.media.DatabaseHelper.runWithTransaction(DatabaseHelper.java:555)
+12-09 11:05:11.813  1145  1805 W ModernMediaScanner: 	at com.android.providers.media.MediaProvider.insertAllowingUpsert(MediaProvider.java:3095)
+12-09 11:05:11.813  1145  1805 W ModernMediaScanner: 	at com.android.providers.media.MediaProvider.insertFile(MediaProvider.java:3077)
+12-09 11:05:11.813  1145  1805 W ModernMediaScanner: 	at com.android.providers.media.MediaProvider.insertInternal(MediaProvider.java:3521)
+12-09 11:05:11.813  1145  1805 W ModernMediaScanner: 	at com.android.providers.media.MediaProvider.insert(MediaProvider.java:3237)
+12-09 11:05:11.813  1145  1805 W ModernMediaScanner: 	at android.content.ContentProviderOperation.applyInternal(ContentProviderOperation.java:375)
+12-09 11:05:11.813  1145  1805 W ModernMediaScanner: 	at android.content.ContentProviderOperation.apply(ContentProviderOperation.java:347)
+12-09 11:05:11.813  1145  1805 W ModernMediaScanner: 	at android.content.ContentProvider.applyBatch(ContentProvider.java:2422)
+12-09 11:05:11.813  1145  1805 W ModernMediaScanner: 	at com.android.providers.media.MediaProvider.applyBatch(MediaProvider.java:3573)
+12-09 11:05:11.813  1145  1805 W ModernMediaScanner: 	at android.content.ContentProvider.applyBatch(ContentProvider.java:2413)
+12-09 11:05:11.813  1145  1805 W ModernMediaScanner: 	at android.content.ContentResolver.applyBatch(ContentResolver.java:2186)
+12-09 11:05:11.813  1145  1805 W ModernMediaScanner: 	at com.android.providers.media.scan.ModernMediaScanner$Scan.applyPending(ModernMediaScanner.java:699)
+12-09 11:05:11.813  1145  1805 W ModernMediaScanner: 	at com.android.providers.media.scan.ModernMediaScanner$Scan.maybeApplyPending(ModernMediaScanner.java:689)
+12-09 11:05:11.813  1145  1805 W ModernMediaScanner: 	at com.android.providers.media.scan.ModernMediaScanner$Scan.visitFile(ModernMediaScanner.java:649)
+12-09 11:05:11.813  1145  1805 W ModernMediaScanner: 	at com.android.providers.media.scan.ModernMediaScanner$Scan.visitFile(ModernMediaScanner.java:272)
+12-09 11:05:11.813  1145  1805 W ModernMediaScanner: 	at java.nio.file.Files.walkFileTree(Files.java:2670)
+12-09 11:05:11.813  1145  1805 W ModernMediaScanner: 	at java.nio.file.Files.walkFileTree(Files.java:2742)
+12-09 11:05:11.813  1145  1805 W ModernMediaScanner: 	at com.android.providers.media.scan.ModernMediaScanner$Scan.walkFileTree(ModernMediaScanner.java:366)
+12-09 11:05:11.813  1145  1805 W ModernMediaScanner: 	at com.android.providers.media.scan.ModernMediaScanner$Scan.run(ModernMediaScanner.java:329)
+12-09 11:05:11.813  1145  1805 W ModernMediaScanner: 	at com.android.providers.media.scan.ModernMediaScanner.scanDirectory(ModernMediaScanner.java:226)
+12-09 11:05:11.813  1145  1805 W ModernMediaScanner: 	at com.android.providers.media.MediaProvider.scanDirectory(MediaProvider.java:1092)
+12-09 11:05:11.813  1145  1805 W ModernMediaScanner: 	at com.android.providers.media.MediaService.onScanVolume(MediaService.java:148)
+12-09 11:05:11.813  1145  1805 W ModernMediaScanner: 	at com.android.providers.media.MediaService.onScanVolume(MediaService.java:117)
+12-09 11:05:11.813  1145  1805 W ModernMediaScanner: 	at com.android.providers.media.MediaService.onScanVolume(MediaService.java:108)
+12-09 11:05:11.813  1145  1805 W ModernMediaScanner: 	at com.android.providers.media.MediaService.onHandleWork(MediaService.java:71)
+12-09 11:05:11.813  1145  1805 W ModernMediaScanner: 	at androidx.core.app.JobIntentService$CommandProcessor.doInBackground(JobIntentService.java:391)
+12-09 11:05:11.813  1145  1805 W ModernMediaScanner: 	at androidx.core.app.JobIntentService$CommandProcessor.doInBackground(JobIntentService.java:382)
+12-09 11:05:11.813  1145  1805 W ModernMediaScanner: 	at android.os.AsyncTask$3.call(AsyncTask.java:394)
+12-09 11:05:11.813  1145  1805 W ModernMediaScanner: 	at java.util.concurrent.FutureTask.run(FutureTask.java:266)
+12-09 11:05:11.813  1145  1805 W ModernMediaScanner: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1167)
+12-09 11:05:11.813  1145  1805 W ModernMediaScanner: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:641)
+12-09 11:05:11.813  1145  1805 W ModernMediaScanner: 	at java.lang.Thread.run(Thread.java:923)
+12-09 11:05:11.816   143   670 E Utils   : did not find channel-count and/or sample-rate
+12-09 11:05:11.824   143   670 I chatty  : uid=1040(mediaex) Binder:143_4 identical 6 lines
+12-09 11:05:11.824   143   670 E Utils   : did not find channel-count and/or sample-rate
+12-09 11:05:11.828  1145  1805 I MediaProvider: Scanned internal due to REASON_MOUNTED, found 230 items in 882ms, 225 inserts 5 updates 0 deletes
+12-09 11:05:11.833  1145  1805 I MediaProvider: Using lower FS for /system/product/media/audio/ringtones/Ring_Synth_04.ogg
+12-09 11:05:11.836  1145  1805 I MediaProvider: Using lower FS for /system/product/media/audio/notifications/pixiedust.ogg
+12-09 11:05:11.839  1145  1805 I MediaProvider: Using lower FS for /system/product/media/audio/alarms/Alarm_Classic.ogg
+12-09 11:05:11.847  1145  1825 E StorageManager: Failed to set extended attributes for /storage/emulated/0/Android to set project id.: Operation not permitted
+12-09 11:05:11.847  1145  1825 W MediaProvider: Failed to update quota type for /storage/emulated/0/Android
+12-09 11:05:11.847  1145  1825 W MediaProvider: java.io.IOException: Failed to update quota type for /storage/emulated/0/Android
+12-09 11:05:11.847  1145  1825 W MediaProvider: 	at android.os.storage.StorageManager.updateExternalStorageFileQuotaType(StorageManager.java:2512)
+12-09 11:05:11.847  1145  1825 W MediaProvider: 	at com.android.providers.media.MediaProvider.updateQuotaTypeForFileInternal(MediaProvider.java:587)
+12-09 11:05:11.847  1145  1825 W MediaProvider: 	at com.android.providers.media.MediaProvider.updateQuotaTypeForUri(MediaProvider.java:562)
+12-09 11:05:11.847  1145  1825 W MediaProvider: 	at com.android.providers.media.MediaProvider.access$800(MediaProvider.java:224)
+12-09 11:05:11.847  1145  1825 W MediaProvider: 	at com.android.providers.media.MediaProvider$3.lambda$onInsert$0(MediaProvider.java:613)
+12-09 11:05:11.847  1145  1825 W MediaProvider: 	at com.android.providers.media.MediaProvider$3.lambda$onInsert$0$MediaProvider$3(Unknown Source:0)
+12-09 11:05:11.847  1145  1825 W MediaProvider: 	at com.android.providers.media.-$$Lambda$MediaProvider$3$OA4Hj-5lam3D4oprnbu7ZpL-f_E.run(Unknown Source:10)
+12-09 11:05:11.847  1145  1825 W MediaProvider: 	at android.os.Handler.handleCallback(Handler.java:938)
+12-09 11:05:11.847  1145  1825 W MediaProvider: 	at android.os.Handler.dispatchMessage(Handler.java:99)
+12-09 11:05:11.847  1145  1825 W MediaProvider: 	at android.os.Looper.loop(Looper.java:223)
+12-09 11:05:11.847  1145  1825 W MediaProvider: 	at android.os.HandlerThread.run(HandlerThread.java:67)
+12-09 11:05:11.848  1145  1825 E StorageManager: Failed to set extended attributes for /storage/emulated/0/Android/media to set project id.: Operation not permitted
+12-09 11:05:11.848  1145  1825 W MediaProvider: Failed to update quota type for /storage/emulated/0/Android/media
+12-09 11:05:11.848  1145  1825 W MediaProvider: java.io.IOException: Failed to update quota type for /storage/emulated/0/Android/media
+12-09 11:05:11.848  1145  1825 W MediaProvider: 	at android.os.storage.StorageManager.updateExternalStorageFileQuotaType(StorageManager.java:2512)
+12-09 11:05:11.848  1145  1825 W MediaProvider: 	at com.android.providers.media.MediaProvider.updateQuotaTypeForFileInternal(MediaProvider.java:587)
+12-09 11:05:11.848  1145  1825 W MediaProvider: 	at com.android.providers.media.MediaProvider.updateQuotaTypeForUri(MediaProvider.java:562)
+12-09 11:05:11.848  1145  1825 W MediaProvider: 	at com.android.providers.media.MediaProvider.access$800(MediaProvider.java:224)
+12-09 11:05:11.848  1145  1825 W MediaProvider: 	at com.android.providers.media.MediaProvider$3.lambda$onInsert$0(MediaProvider.java:613)
+12-09 11:05:11.848  1145  1825 W MediaProvider: 	at com.android.providers.media.MediaProvider$3.lambda$onInsert$0$MediaProvider$3(Unknown Source:0)
+12-09 11:05:11.848  1145  1825 W MediaProvider: 	at com.android.providers.media.-$$Lambda$MediaProvider$3$OA4Hj-5lam3D4oprnbu7ZpL-f_E.run(Unknown Source:10)
+12-09 11:05:11.848  1145  1825 W MediaProvider: 	at android.os.Handler.handleCallback(Handler.java:938)
+12-09 11:05:11.848  1145  1825 W MediaProvider: 	at android.os.Handler.dispatchMessage(Handler.java:99)
+12-09 11:05:11.848  1145  1825 W MediaProvider: 	at android.os.Looper.loop(Looper.java:223)
+12-09 11:05:11.848  1145  1825 W MediaProvider: 	at android.os.HandlerThread.run(HandlerThread.java:67)
+12-09 11:05:11.848  1145  1805 I MediaProvider: Scanned external_primary due to REASON_MOUNTED, found 14 items in 8ms, 3 inserts 0 updates 0 deletes
+12-09 11:05:11.848  1145  1825 E StorageManager: Failed to set extended attributes for /storage/emulated/0/Download to set project id.: Operation not supported on transport endpoint
+12-09 11:05:11.848  1145  1825 W MediaProvider: Failed to update quota type for /storage/emulated/0/Download
+12-09 11:05:11.848  1145  1825 W MediaProvider: java.io.IOException: Failed to update quota type for /storage/emulated/0/Download
+12-09 11:05:11.848  1145  1825 W MediaProvider: 	at android.os.storage.StorageManager.updateExternalStorageFileQuotaType(StorageManager.java:2512)
+12-09 11:05:11.848  1145  1825 W MediaProvider: 	at com.android.providers.media.MediaProvider.updateQuotaTypeForFileInternal(MediaProvider.java:587)
+12-09 11:05:11.848  1145  1825 W MediaProvider: 	at com.android.providers.media.MediaProvider.updateQuotaTypeForUri(MediaProvider.java:562)
+12-09 11:05:11.848  1145  1825 W MediaProvider: 	at com.android.providers.media.MediaProvider.access$800(MediaProvider.java:224)
+12-09 11:05:11.848  1145  1825 W MediaProvider: 	at com.android.providers.media.MediaProvider$3.lambda$onInsert$0(MediaProvider.java:613)
+12-09 11:05:11.848  1145  1825 W MediaProvider: 	at com.android.providers.media.MediaProvider$3.lambda$onInsert$0$MediaProvider$3(Unknown Source:0)
+12-09 11:05:11.848  1145  1825 W MediaProvider: 	at com.android.providers.media.-$$Lambda$MediaProvider$3$OA4Hj-5lam3D4oprnbu7ZpL-f_E.run(Unknown Source:10)
+12-09 11:05:11.848  1145  1825 W MediaProvider: 	at android.os.Handler.handleCallback(Handler.java:938)
+12-09 11:05:11.848  1145  1825 W MediaProvider: 	at android.os.Handler.dispatchMessage(Handler.java:99)
+12-09 11:05:11.848  1145  1825 W MediaProvider: 	at android.os.Looper.loop(Looper.java:223)
+12-09 11:05:11.848  1145  1825 W MediaProvider: 	at android.os.HandlerThread.run(HandlerThread.java:67)
+12-09 11:05:11.849  1145  1805 I MediaProvider: End Intent { act=android.intent.action.MEDIA_MOUNTED dat=file:///storage/emulated/0 flg=0x5000010 cmp=com.android.providers.media.module/com.android.providers.media.MediaService (has extras) }
+12-09 11:05:11.849  1145  1805 I MediaProvider: Begin Intent { act=android.intent.action.MEDIA_MOUNTED dat=file:///storage/emulated/0 flg=0x5000010 cmp=com.android.providers.media.module/com.android.providers.media.MediaService (has extras) }
+12-09 11:05:11.849  1145  1805 W ModernMediaScanner: Failed to visit /system/media: java.nio.file.NoSuchFileException: /system/media
+12-09 11:05:11.850  1145  1805 I MediaProvider: Scanned internal due to REASON_MOUNTED, found 0 items in 0ms, 0 inserts 0 updates 0 deletes
+12-09 11:05:11.850  1145  1805 W ModernMediaScanner: Failed to visit /oem/media: java.nio.file.NoSuchFileException: /oem/media
+12-09 11:05:11.850  1145  1805 I MediaProvider: Scanned internal due to REASON_MOUNTED, found 0 items in 0ms, 0 inserts 0 updates 0 deletes
+12-09 11:05:11.854   143   670 E Utils   : did not find channel-count and/or sample-rate
+12-09 11:05:12.304   143   670 I chatty  : uid=1040(mediaex) Binder:143_4 identical 258 lines
+12-09 11:05:12.304   143   670 E Utils   : did not find channel-count and/or sample-rate
+12-09 11:05:12.305   292   325 I system_server: Explicit concurrent copying GC freed 113125(5476KB) AllocSpace objects, 39(2084KB) LOS objects, 75% free, 7796KB/31MB, paused 22us total 19.787ms
+12-09 11:05:12.306   143   670 E Utils   : did not find channel-count and/or sample-rate
+12-09 11:05:12.307   292   324 I DropBoxManagerService: add tag=system_server_strictmode isTagEnabled=true flags=0x2
+12-09 11:05:12.694   143   670 I chatty  : uid=1040(mediaex) Binder:143_4 identical 186 lines
+12-09 11:05:12.694   143   670 E Utils   : did not find channel-count and/or sample-rate
+12-09 11:05:12.698   292  1138 D CompatibilityChangeReporter: Compat change id reported: 135634846; UID 1000; state: DISABLED
+12-09 11:05:12.698  1145  1805 I MediaProvider: Scanned internal due to REASON_MOUNTED, found 230 items in 848ms, 0 inserts 224 updates 0 deletes
+12-09 11:05:12.702   126   126 D Zygote  : Forked child process 1843
+12-09 11:05:12.702  1843  1843 I Zygote  : seccomp disabled by setenforce 0
+12-09 11:05:12.703   292   332 I ActivityManager: Start proc 1843:com.android.localtransport/1000 for service {com.android.localtransport/com.android.localtransport.LocalTransportService}
+12-09 11:05:12.703  1843  1843 W .localtranspor: Unexpected CPU variant for X86 using defaults: x86_64
+12-09 11:05:12.703  1145  1805 I MediaProvider: Scanned external_primary due to REASON_MOUNTED, found 14 items in 3ms, 0 inserts 0 updates 0 deletes
+12-09 11:05:12.704  1145  1805 I MediaProvider: End Intent { act=android.intent.action.MEDIA_MOUNTED dat=file:///storage/emulated/0 flg=0x5000010 cmp=com.android.providers.media.module/com.android.providers.media.MediaService (has extras) }
+12-09 11:05:12.705   122   134 I adbd    : jdwp connection from 1843
+12-09 11:05:12.709  1843  1843 I .localtranspor: The ClassLoaderContext is a special shared library.
+12-09 11:05:12.710  1843  1843 D NetworkSecurityConfig: No Network Security Config specified, using platform default
+12-09 11:05:12.710  1843  1843 D NetworkSecurityConfig: No Network Security Config specified, using platform default
+12-09 11:05:12.712   292   292 I TransportClient: LocalTransportService#0: Notifying [TransportManager.registerTransport()] transport = IBackupTransport
+12-09 11:05:12.712   292  1138 D BackupTransportManager: Transport com.android.localtransport/.LocalTransportService registered
+12-09 11:05:12.712   292  1138 D BackupManagerService: [UserID:0] Transport com.android.localtransport/.LocalTransport registered 3055ms after first request (delay = 3000ms)
+12-09 11:05:12.714   292  1172 I ActivityManager: Killing 1519:com.android.camera2/u0a100 (adj 975): empty #17
+12-09 11:05:12.717   126   126 I Zygote  : Process 1519 exited due to signal 9 (Killed)
+12-09 11:05:13.182  1867  1867 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-09 11:05:13.183  1867  1867 I AndroidRuntime: Using default boot image
+12-09 11:05:13.183  1867  1867 I AndroidRuntime: Leaving lock profiling enabled
+12-09 11:05:13.184  1867  1867 I app_process: Core platform API reporting enabled, enforcing=false
+12-09 11:05:13.222  1867  1867 D app_process: Time zone APEX ICU file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
+12-09 11:05:13.223  1867  1867 D app_process: I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt66l.dat
+12-09 11:05:13.225  1867  1867 W app_process: Unexpected CPU variant for X86 using defaults: x86_64
+12-09 11:05:13.226  1867  1867 I app_process: The ClassLoaderContext is a special shared library.
+12-09 11:05:13.231  1867  1867 W app_process: JNI RegisterNativeMethods: attempt to register 0 native methods for android.media.AudioAttributes
+12-09 11:05:13.233  1867  1867 D AndroidRuntime: Calling main entry com.android.commands.monkey.Monkey
+12-09 11:05:13.233  1867  1867 W Monkey  : args: [-p, com.kiloo.subwaysurf, -c, android.intent.category.LAUNCHER, 1]
+12-09 11:05:13.233  1867  1867 W Monkey  :  arg: "-p"
+12-09 11:05:13.233  1867  1867 W Monkey  :  arg: "com.kiloo.subwaysurf"
+12-09 11:05:13.233  1867  1867 W Monkey  :  arg: "-c"
+12-09 11:05:13.233  1867  1867 W Monkey  :  arg: "android.intent.category.LAUNCHER"
+12-09 11:05:13.233  1867  1867 W Monkey  :  arg: "1"
+12-09 11:05:13.233  1867  1867 W Monkey  : data="com.kiloo.subwaysurf"
+12-09 11:05:13.233  1867  1867 W Monkey  : data="android.intent.category.LAUNCHER"
+12-09 11:05:13.239   292   331 W BroadcastQueue: Skipping deliver [background] BroadcastRecord{c3390ad u-1 android.net.conn.CONNECTIVITY_CHANGE} to ReceiverList{ad77fe2 1867 (unknown name)/2000/u-1 remote:c17ecd7}: process gone or crashing
+12-09 11:05:13.240  1867  1867 I Monkey  : ** No activities found to run, monkey aborted.
+12-09 11:05:13.240  1867  1867 I app_process: System.exit called, status: -4
+12-09 11:05:13.240  1867  1867 I AndroidRuntime: VM exiting with result code -4.
+12-09 11:05:13.792   456   505 I droid.bluetoot: Waiting for a blocking GC ProfileSaver
+12-09 11:05:13.817   292  1173 E ActivityManager: Sending non-protected broadcast com.android.systemui.demo from system 476:com.android.systemui/u0a109 pkg com.android.systemui
+12-09 11:05:13.817   292  1173 E ActivityManager: java.lang.Throwable
+12-09 11:05:13.817   292  1173 E ActivityManager: 	at com.android.server.am.ActivityManagerService.checkBroadcastFromSystem(ActivityManagerService.java:15910)
+12-09 11:05:13.817   292  1173 E ActivityManager: 	at com.android.server.am.ActivityManagerService.broadcastIntentLocked(ActivityManagerService.java:16491)
+12-09 11:05:13.817   292  1173 E ActivityManager: 	at com.android.server.am.ActivityManagerService.broadcastIntentLocked(ActivityManagerService.java:15927)
+12-09 11:05:13.817   292  1173 E ActivityManager: 	at com.android.server.am.ActivityManagerService.broadcastIntentWithFeature(ActivityManagerService.java:16741)
+12-09 11:05:13.817   292  1173 E ActivityManager: 	at android.app.IActivityManager$Stub.onTransact(IActivityManager.java:2283)
+12-09 11:05:13.817   292  1173 E ActivityManager: 	at com.android.server.am.ActivityManagerService.onTransact(ActivityManagerService.java:2875)
+12-09 11:05:13.817   292  1173 E ActivityManager: 	at android.os.Binder.execTransactInternal(Binder.java:1154)
+12-09 11:05:13.817   292  1173 E ActivityManager: 	at android.os.Binder.execTransact(Binder.java:1123)
+12-09 11:05:13.817   292  1173 E ActivityManager: Sending non-protected broadcast com.android.systemui.demo from system 476:com.android.systemui/u0a109 pkg com.android.systemui
+12-09 11:05:13.817   292  1173 E ActivityManager: java.lang.Throwable
+12-09 11:05:13.817   292  1173 E ActivityManager: 	at com.android.server.am.ActivityManagerService.checkBroadcastFromSystem(ActivityManagerService.java:15910)
+12-09 11:05:13.817   292  1173 E ActivityManager: 	at com.android.server.am.ActivityManagerService.broadcastIntentLocked(ActivityManagerService.java:16585)
+12-09 11:05:13.817   292  1173 E ActivityManager: 	at com.android.server.am.ActivityManagerService.broadcastIntentLocked(ActivityManagerService.java:15927)
+12-09 11:05:13.817   292  1173 E ActivityManager: 	at com.android.server.am.ActivityManagerService.broadcastIntentWithFeature(ActivityManagerService.java:16741)
+12-09 11:05:13.817   292  1173 E ActivityManager: 	at android.app.IActivityManager$Stub.onTransact(IActivityManager.java:2283)
+12-09 11:05:13.817   292  1173 E ActivityManager: 	at com.android.server.am.ActivityManagerService.onTransact(ActivityManagerService.java:2875)
+12-09 11:05:13.817   292  1173 E ActivityManager: 	at android.os.Binder.execTransactInternal(Binder.java:1154)
+12-09 11:05:13.817   292  1173 E ActivityManager: 	at android.os.Binder.execTransact(Binder.java:1123)
+12-09 11:05:13.822    68    68 D hwcomposer: VSYNC event status:1
+12-09 11:05:13.995    68    68 D hwcomposer: VSYNC event status:0
+12-09 11:05:14.355   292   417 D ConnectivityService: releasing NetworkRequest [ TRACK_DEFAULT id=18, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 1001 AdministratorUids: [] RequestorUid: 1001 RequestorPackageName: com.android.phone] ] (release request)
+12-09 11:05:14.357   476   476 V KeyguardUpdateMonitor: onSubscriptionInfoChanged()
+12-09 11:05:14.357   849   849 D Telephony: isEmergencyPreferredAccount: subId=-1, activeData=-1
+12-09 11:05:14.357   849   849 D Telephony: isEmergencyPreferredAccount: Device does not require preference.
+12-09 11:05:15.345  1647  1668 I timeinitialize: Waiting for a blocking GC ProfileSaver
+12-09 11:05:15.434  1697  1717 I m.android.shel: Waiting for a blocking GC ProfileSaver
+12-09 11:05:15.471  1741  1763 I .quicksearchbo: Waiting for a blocking GC ProfileSaver
+12-09 11:05:17.867   292   344 E SELinuxJNI: fileSelabelLookup => SELinux is disabled
+12-09 11:05:17.867   292   344 E PackageSettings: Failed to get SELinux context for /data/system/packages.list
+12-09 11:05:17.867   292   344 E PackageSettings: Failed to set packages.list SELinux context
+12-09 11:05:18.027   292  1173 W OverlayManager: service 'idmap' died
+12-09 11:05:18.232   292   322 W Looper  : Slow dispatch took 206ms android.fg h=android.os.Handler c=com.android.server.om.-$$Lambda$IdmapDaemon$Connection$4U-n0RSv1BPv15mvu8B8zXARcpk@a5a9a84 m=0
+12-09 11:05:18.830   456   456 V AvrcpMediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-09 11:05:18.830   456   456 D AvrcpMediaPlayerList: Name of package changed: com.android.camera2
+12-09 11:05:18.830   292   322 I RoleManagerService: Granting default roles...
+12-09 11:05:18.830   456   456 V AvrcpMediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-09 11:05:18.830   456   456 D AvrcpMediaPlayerList: Name of package changed: com.android.provision
+12-09 11:05:18.831   456   456 V AvrcpMediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-09 11:05:18.831   456   456 D AvrcpMediaPlayerList: Name of package changed: com.android.calendar
+12-09 11:05:18.831   292   292 I Telecom : DefaultDialerCache: Refreshing default dialer for user 0: now null: DDC.oR@ABs
+12-09 11:05:18.831   506   527 I PermissionControllerServiceImpl: Updating user sensitive for uid 10100
+12-09 11:05:18.832   456   456 V AvrcpMediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-09 11:05:18.832   456   456 D AvrcpMediaPlayerList: Name of package changed: com.android.gallery3d
+12-09 11:05:18.832   292   369 I InputReader: Reconfiguring input devices, changes=KEYBOARD_LAYOUTS | 
+12-09 11:05:18.832   292   369 I chatty  : uid=1000(system) InputReader identical 1 line
+12-09 11:05:18.833   292   369 I InputReader: Reconfiguring input devices, changes=KEYBOARD_LAYOUTS | 
+12-09 11:05:18.833   292   292 I Telecom : DefaultDialerCache: Refreshing default dialer for user 0: now null: DDC.oR@ABw
+12-09 11:05:18.833   849   849 E PhoneInterfaceManager: [PhoneIntfMgr] getCarrierPackageNamesForIntentAndPhone: No UICC
+12-09 11:05:18.833   849   849 D CarrierSvcBindHelper: No carrier app for: 0
+12-09 11:05:18.833   456   456 V AvrcpMediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-09 11:05:18.833   456   456 D AvrcpMediaPlayerList: Name of package changed: com.android.inputmethod.latin
+12-09 11:05:18.833   506   527 I PermissionControllerServiceImpl: Updating user sensitive for uid 10106
+12-09 11:05:18.834   292   369 I InputReader: Reconfiguring input devices, changes=KEYBOARD_LAYOUTS | 
+12-09 11:05:18.834   292   369 I InputReader: Reconfiguring input devices, changes=KEYBOARD_LAYOUTS | 
+12-09 11:05:18.834   456   456 V AvrcpMediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-09 11:05:18.834   456   456 D AvrcpMediaPlayerList: Name of package changed: com.android.settings
+12-09 11:05:18.834   292   369 I InputReader: Reconfiguring input devices, changes=KEYBOARD_LAYOUTS | 
+12-09 11:05:18.835   456   456 V AvrcpMediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-09 11:05:18.835   456   456 D AvrcpMediaPlayerList: Name of package changed: com.android.systemui
+12-09 11:05:18.835   506   527 I PermissionControllerServiceImpl: Updating user sensitive for uid 10102
+12-09 11:05:18.835   292   292 I Telecom : DefaultDialerCache: Refreshing default dialer for user 0: now null: DDC.oR@AB0
+12-09 11:05:18.835   292   369 I InputReader: Reconfiguring input devices, changes=KEYBOARD_LAYOUTS | 
+12-09 11:05:18.836   292   292 I Telecom : DefaultDialerCache: Refreshing default dialer for user 0: now null: DDC.oR@AB4
+12-09 11:05:18.837   506   527 I PermissionControllerServiceImpl: Updating user sensitive for uid 10098
+12-09 11:05:18.837   849   849 E PhoneInterfaceManager: [PhoneIntfMgr] getCarrierPackageNamesForIntentAndPhone: No UICC
+12-09 11:05:18.837   849   849 D CarrierSvcBindHelper: No carrier app for: 0
+12-09 11:05:18.837   456   456 V AvrcpMediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-09 11:05:18.837   456   456 D AvrcpMediaPlayerList: Name of package changed: com.android.permissioncontroller
+12-09 11:05:18.837   292   369 I InputReader: Reconfiguring input devices, changes=KEYBOARD_LAYOUTS | 
+12-09 11:05:18.838   292   292 I Telecom : DefaultDialerCache: Refreshing default dialer for user 0: now null: DDC.oR@AB8
+12-09 11:05:18.838   506   527 I PermissionControllerServiceImpl: Updating user sensitive for uid 10099
+12-09 11:05:18.838   292   330 W VoiceInteractionManager: no available voice interaction services found for user 0
+12-09 11:05:18.839   506   527 I PermissionControllerServiceImpl: Updating user sensitive for uid 1000
+12-09 11:05:18.839   292   292 I Telecom : DefaultDialerCache: Refreshing default dialer for user 0: now null: DDC.oR@ACA
+12-09 11:05:18.839   849   849 E PhoneInterfaceManager: [PhoneIntfMgr] getCarrierPackageNamesForIntentAndPhone: No UICC
+12-09 11:05:18.839   849   849 D CarrierSvcBindHelper: No carrier app for: 0
+12-09 11:05:18.841    68    68 D hwcomposer: VSYNC event status:1
+12-09 11:05:18.842   292   292 I Telecom : DefaultDialerCache: Refreshing default dialer for user 0: now null: DDC.oR@ACE
+12-09 11:05:18.842   849   849 E PhoneInterfaceManager: [PhoneIntfMgr] getCarrierPackageNamesForIntentAndPhone: No UICC
+12-09 11:05:18.842   849   849 D CarrierSvcBindHelper: No carrier app for: 0
+12-09 11:05:18.843   506   527 I PermissionControllerServiceImpl: Updating user sensitive for uid 10109
+12-09 11:05:18.843   292   292 I Telecom : DefaultDialerCache: Refreshing default dialer for user 0: now null: DDC.oR@ACI
+12-09 11:05:18.844   456   456 V AvrcpMediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-09 11:05:18.844   456   456 D AvrcpMediaPlayerList: Name of package changed: com.android.traceur
+12-09 11:05:18.844   292   369 I InputReader: Reconfiguring input devices, changes=KEYBOARD_LAYOUTS | 
+12-09 11:05:18.844   506  1889 I PermissionControllerServiceImpl: Updating user sensitive for uid 10113
+12-09 11:05:18.846   292   292 I Telecom : DefaultDialerCache: Refreshing default dialer for user 0: now null: DDC.oR@ACM
+12-09 11:05:18.846   506  1889 I PermissionControllerServiceImpl: Updating user sensitive for uid 10081
+12-09 11:05:18.846   849   849 E PhoneInterfaceManager: [PhoneIntfMgr] getCarrierPackageNamesForIntentAndPhone: No UICC
+12-09 11:05:18.846   849   849 D CarrierSvcBindHelper: No carrier app for: 0
+12-09 11:05:18.847   506   778 W Role    : Cannot get ApplicationInfo for default holder: com.android.messaging
+12-09 11:05:18.849   849   849 E PhoneInterfaceManager: [PhoneIntfMgr] getCarrierPackageNamesForIntentAndPhone: No UICC
+12-09 11:05:18.849   849   849 D CarrierSvcBindHelper: No carrier app for: 0
+12-09 11:05:18.849   292   330 W VoiceInteractionManager: no available voice interaction services found for user 0
+12-09 11:05:18.849   506   778 W Role    : Cannot get ApplicationInfo for default holder: com.android.dialer
+12-09 11:05:18.850   849   849 E PhoneInterfaceManager: [PhoneIntfMgr] getCarrierPackageNamesForIntentAndPhone: No UICC
+12-09 11:05:18.850   849   849 D CarrierSvcBindHelper: No carrier app for: 0
+12-09 11:05:18.853   849   849 E PhoneInterfaceManager: [PhoneIntfMgr] getCarrierPackageNamesForIntentAndPhone: No UICC
+12-09 11:05:18.853   849   849 D CarrierSvcBindHelper: No carrier app for: 0
+12-09 11:05:18.854   849   849 E PhoneInterfaceManager: [PhoneIntfMgr] getCarrierPackageNamesForIntentAndPhone: No UICC
+12-09 11:05:18.854   849   849 D CarrierSvcBindHelper: No carrier app for: 0
+12-09 11:05:18.858   292   330 E system_server: No package ID 7f found for ID 0x7f080272.
+12-09 11:05:18.858   292   330 E system_server: No package ID 7f found for ID 0x7f12130e.
+12-09 11:05:18.858   292   330 E system_server: No package ID 7f found for ID 0x7f080271.
+12-09 11:05:18.858   292   330 E system_server: No package ID 7f found for ID 0x7f1205a4.
+12-09 11:05:18.858   292   330 E system_server: No package ID 7f found for ID 0x7f080270.
+12-09 11:05:18.858   292   330 E system_server: No package ID 7f found for ID 0x7f120c44.
+12-09 11:05:18.931  1107  1107 I InputAttributes: InputType.TYPE_NULL is specified
+12-09 11:05:19.028    68    68 D hwcomposer: VSYNC event status:0
+12-09 11:05:19.854   456   456 D AvrcpBrowsablePlayerConnector: Received a message: msg.what=2
+12-09 11:05:19.854   456   456 V AvrcpBrowsablePlayerConnector: Timed out waiting for players
+12-09 11:05:19.854   456   456 I AvrcpBrowsablePlayerConnector: Successfully connected to 0 browsable players.
+12-09 11:05:19.854   456   456 I AvrcpMediaPlayerList: init: Browsable Player list size is 0
+12-09 11:05:19.854   456   456 D AvrcpMediaPlayerList: Initializing list of current media players
+12-09 11:05:20.953  1107  1107 I LatinIME: Timeout waiting for dictionary load
+12-09 11:05:21.878  1082  1082 D CompatibilityChangeReporter: Compat change id reported: 150939131; UID 10101; state: DISABLED
