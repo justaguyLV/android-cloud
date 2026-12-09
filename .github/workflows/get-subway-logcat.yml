@@ -67,11 +67,14 @@ jobs:
           echo "=== FATAL / CRASH LINES ==="
           grep -E "FATAL|AndroidRuntime|signal|SIGSEGV|libc |Abort message|backtrace|tombstone|il2cpp|frida|kiloo|subwaysurf" full_logcat.txt | head -150
 
-      - name: Upload logcat as artifact (same repo, always works)
+      - name: Commit logs into this repo (readable via contents API, no blob storage)
         if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: subway-crash-logs
-          path: |
-            full_logcat.txt
-            install.log
+        run: |
+          mkdir -p debug
+          cp full_logcat.txt debug/subway_full_logcat.txt 2>/dev/null || echo "no logcat" > debug/subway_full_logcat.txt
+          cp install.log debug/subway_install.log 2>/dev/null || echo "no install log" > debug/subway_install.log
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          git add debug/subway_full_logcat.txt debug/subway_install.log
+          git commit -m "subway crash logs 20261209T050548Z" || echo "nothing to commit"
+          git push || echo "push failed"
