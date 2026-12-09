@@ -54,7 +54,7 @@ jobs:
       - name: Control test - install ORIGINAL unmodified apks bundle first
         run: |
           ADB="adb -s localhost:5555"
-          curl -sL -o original.apks https://github.com/justaguyLV/game-mod-menus/releases/download/لويغتتبايعب/Subway.Surf_3.72.20.apks
+          curl -sL -o original.apks https://github.com/justaguyLV/game-mod-menus/releases/download/%D9%84%D9%88%D9%8A%D8%BA%D8%AA%D8%AA%D8%A8%D8%A7%D9%8A%D8%B9%D8%A8/Subway.Surf_3.72.20.apks
           mkdir -p orig_extracted
           unzip -o -q original.apks -d orig_extracted
           ls -lh orig_extracted
