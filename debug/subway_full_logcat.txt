@@ -1,0 +1,206 @@
+--------- beginning of main
+12-09 10:26:36.571   138   700 I chatty  : uid=1040(mediaex) Binder:138_5 expire 4 lines
+12-09 10:26:36.571   138   700 E Utils   : did not find channel-count and/or sample-rate
+12-09 10:26:36.577   138  1825 E Utils   : did not find channel-count and/or sample-rate
+12-09 10:26:36.577   138  1825 E Utils   : did not find channel-count and/or sample-rate
+12-09 10:26:36.582   138   700 E Utils   : did not find channel-count and/or sample-rate
+12-09 10:26:36.719   138   700 I chatty  : uid=1040(mediaex) Binder:138_5 identical 38 lines
+12-09 10:26:36.719   138   700 E Utils   : did not find channel-count and/or sample-rate
+12-09 10:26:36.725   138  1825 E Utils   : did not find channel-count and/or sample-rate
+12-09 10:26:36.745   138  1825 I chatty  : uid=1040(mediaex) Binder:138_6 identical 6 lines
+12-09 10:26:36.746   138  1825 E Utils   : did not find channel-count and/or sample-rate
+12-09 10:26:36.751   138   700 E Utils   : did not find channel-count and/or sample-rate
+12-09 10:26:36.857   138   700 I chatty  : uid=1040(mediaex) Binder:138_5 identical 40 lines
+12-09 10:26:36.857   138   700 E Utils   : did not find channel-count and/or sample-rate
+12-09 10:26:36.862   138  1825 E Utils   : did not find channel-count and/or sample-rate
+12-09 10:26:36.905   138  1825 I chatty  : uid=1040(mediaex) Binder:138_6 identical 2 lines
+12-09 10:26:36.905   138  1825 E Utils   : did not find channel-count and/or sample-rate
+12-09 10:26:36.913   138   700 E Utils   : did not find channel-count and/or sample-rate
+12-09 10:26:37.040   138   700 I chatty  : uid=1040(mediaex) Binder:138_5 identical 48 lines
+12-09 10:26:37.040   138   700 E Utils   : did not find channel-count and/or sample-rate
+12-09 10:26:37.042   291   610 E ActivityManager: Sending non-protected broadcast com.android.systemui.demo from system 482:com.android.systemui/u0a109 pkg com.android.systemui
+12-09 10:26:37.042   291   610 E ActivityManager: java.lang.Throwable
+12-09 10:26:37.042   291   610 E ActivityManager: 	at com.android.server.am.ActivityManagerService.checkBroadcastFromSystem(ActivityManagerService.java:15910)
+12-09 10:26:37.042   291   610 E ActivityManager: 	at com.android.server.am.ActivityManagerService.broadcastIntentLocked(ActivityManagerService.java:16491)
+12-09 10:26:37.042   291   610 E ActivityManager: 	at com.android.server.am.ActivityManagerService.broadcastIntentLocked(ActivityManagerService.java:15927)
+12-09 10:26:37.042   291   610 E ActivityManager: 	at com.android.server.am.ActivityManagerService.broadcastIntentWithFeature(ActivityManagerService.java:16741)
+12-09 10:26:37.042   291   610 E ActivityManager: 	at android.app.IActivityManager$Stub.onTransact(IActivityManager.java:2283)
+12-09 10:26:37.042   291   610 E ActivityManager: 	at com.android.server.am.ActivityManagerService.onTransact(ActivityManagerService.java:2875)
+12-09 10:26:37.042   291   610 E ActivityManager: 	at android.os.Binder.execTransactInternal(Binder.java:1154)
+12-09 10:26:37.042   291   610 E ActivityManager: 	at android.os.Binder.execTransact(Binder.java:1123)
+12-09 10:26:37.042   291   610 E ActivityManager: Sending non-protected broadcast com.android.systemui.demo from system 482:com.android.systemui/u0a109 pkg com.android.systemui
+12-09 10:26:37.042   291   610 E ActivityManager: java.lang.Throwable
+12-09 10:26:37.042   291   610 E ActivityManager: 	at com.android.server.am.ActivityManagerService.checkBroadcastFromSystem(ActivityManagerService.java:15910)
+12-09 10:26:37.042   291   610 E ActivityManager: 	at com.android.server.am.ActivityManagerService.broadcastIntentLocked(ActivityManagerService.java:16585)
+12-09 10:26:37.042   291   610 E ActivityManager: 	at com.android.server.am.ActivityManagerService.broadcastIntentLocked(ActivityManagerService.java:15927)
+12-09 10:26:37.042   291   610 E ActivityManager: 	at com.android.server.am.ActivityManagerService.broadcastIntentWithFeature(ActivityManagerService.java:16741)
+12-09 10:26:37.042   291   610 E ActivityManager: 	at android.app.IActivityManager$Stub.onTransact(IActivityManager.java:2283)
+12-09 10:26:37.042   291   610 E ActivityManager: 	at com.android.server.am.ActivityManagerService.onTransact(ActivityManagerService.java:2875)
+12-09 10:26:37.042   291   610 E ActivityManager: 	at android.os.Binder.execTransactInternal(Binder.java:1154)
+12-09 10:26:37.042   291   610 E ActivityManager: 	at android.os.Binder.execTransact(Binder.java:1123)
+12-09 10:26:37.046   138   700 E Utils   : did not find channel-count and/or sample-rate
+12-09 10:26:37.643   138   700 I chatty  : uid=1040(mediaex) Binder:138_5 identical 216 lines
+12-09 10:26:37.643   138   700 E Utils   : did not find channel-count and/or sample-rate
+12-09 10:26:37.654  1151  1821 I MediaProvider: Scanned internal due to REASON_MOUNTED, found 230 items in 1403ms, 0 inserts 224 updates 0 deletes
+12-09 10:26:37.670  1151  1821 I MediaProvider: Scanned external_primary due to REASON_MOUNTED, found 14 items in 8ms, 0 inserts 0 updates 0 deletes
+12-09 10:26:37.671  1151  1821 I MediaProvider: End Intent { act=android.intent.action.MEDIA_MOUNTED dat=file:///storage/emulated/0 flg=0x5000010 cmp=com.android.providers.media.module/com.android.providers.media.MediaService (has extras) }
+12-09 10:26:37.671  1151  1821 I MediaProvider: Begin Intent { act=android.intent.action.MEDIA_MOUNTED dat=file:///storage/emulated/0 flg=0x5000010 cmp=com.android.providers.media.module/com.android.providers.media.MediaService (has extras) }
+12-09 10:26:37.672  1151  1821 W ModernMediaScanner: Failed to visit /system/media: java.nio.file.NoSuchFileException: /system/media
+12-09 10:26:37.673  1151  1821 I MediaProvider: Scanned internal due to REASON_MOUNTED, found 0 items in 1ms, 0 inserts 0 updates 0 deletes
+12-09 10:26:37.674  1151  1821 W ModernMediaScanner: Failed to visit /oem/media: java.nio.file.NoSuchFileException: /oem/media
+12-09 10:26:37.674  1151  1821 I MediaProvider: Scanned internal due to REASON_MOUNTED, found 0 items in 1ms, 0 inserts 0 updates 0 deletes
+12-09 10:26:37.695   138   700 E Utils   : did not find channel-count and/or sample-rate
+12-09 10:26:37.727   138   700 I chatty  : uid=1040(mediaex) Binder:138_5 identical 6 lines
+12-09 10:26:37.727   138   700 E Utils   : did not find channel-count and/or sample-rate
+12-09 10:26:37.735   138  1825 E Utils   : did not find channel-count and/or sample-rate
+12-09 10:26:37.774   138  1825 I chatty  : uid=1040(mediaex) Binder:138_6 identical 4 lines
+12-09 10:26:37.774   138  1825 E Utils   : did not find channel-count and/or sample-rate
+12-09 10:26:37.785  1151  1821 I MediaProvider: Scanned internal due to REASON_MOUNTED, found 230 items in 110ms, 0 inserts 7 updates 0 deletes
+12-09 10:26:37.794  1151  1821 I MediaProvider: Scanned external_primary due to REASON_MOUNTED, found 14 items in 7ms, 0 inserts 0 updates 0 deletes
+12-09 10:26:37.795  1151  1821 I MediaProvider: End Intent { act=android.intent.action.MEDIA_MOUNTED dat=file:///storage/emulated/0 flg=0x5000010 cmp=com.android.providers.media.module/com.android.providers.media.MediaService (has extras) }
+--------- beginning of system
+12-09 10:26:38.057   291   419 D ConnectivityService: releasing NetworkRequest [ TRACK_DEFAULT id=18, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 1001 AdministratorUids: [] RequestorUid: 1001 RequestorPackageName: com.android.phone] ] (release request)
+12-09 10:26:38.059   844   844 D Telephony: isEmergencyPreferredAccount: subId=-1, activeData=-1
+12-09 10:26:38.059   844   844 D Telephony: isEmergencyPreferredAccount: Device does not require preference.
+12-09 10:26:38.060   482   482 V KeyguardUpdateMonitor: onSubscriptionInfoChanged()
+12-09 10:26:38.647  1882  1882 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-09 10:26:38.649  1882  1882 I AndroidRuntime: Using default boot image
+12-09 10:26:38.649  1882  1882 I AndroidRuntime: Leaving lock profiling enabled
+12-09 10:26:38.651  1882  1882 I app_process: Core platform API reporting enabled, enforcing=false
+12-09 10:26:38.708  1882  1882 D app_process: Time zone APEX ICU file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
+12-09 10:26:38.708  1882  1882 D app_process: I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt66l.dat
+12-09 10:26:38.711  1882  1882 W app_process: Unexpected CPU variant for X86 using defaults: x86_64
+12-09 10:26:38.712  1882  1882 I app_process: The ClassLoaderContext is a special shared library.
+12-09 10:26:38.719  1882  1882 W app_process: JNI RegisterNativeMethods: attempt to register 0 native methods for android.media.AudioAttributes
+12-09 10:26:38.722  1882  1882 D AndroidRuntime: Calling main entry com.android.commands.monkey.Monkey
+12-09 10:26:38.722  1882  1882 W Monkey  : args: [-p, com.kiloo.subwaysurf, -c, android.intent.category.LAUNCHER, 1]
+12-09 10:26:38.722  1882  1882 W Monkey  :  arg: "-p"
+12-09 10:26:38.722  1882  1882 W Monkey  :  arg: "com.kiloo.subwaysurf"
+12-09 10:26:38.722  1882  1882 W Monkey  :  arg: "-c"
+12-09 10:26:38.722  1882  1882 W Monkey  :  arg: "android.intent.category.LAUNCHER"
+12-09 10:26:38.722  1882  1882 W Monkey  :  arg: "1"
+12-09 10:26:38.722  1882  1882 W Monkey  : data="com.kiloo.subwaysurf"
+12-09 10:26:38.722  1882  1882 W Monkey  : data="android.intent.category.LAUNCHER"
+12-09 10:26:38.730   291   331 W BroadcastQueue: Skipping deliver [background] BroadcastRecord{e40e546 u-1 android.net.conn.CONNECTIVITY_CHANGE} to ReceiverList{1a12307 1882 (unknown name)/2000/u-1 remote:82daf88}: process gone or crashing
+12-09 10:26:38.731  1882  1882 I Monkey  : ** No activities found to run, monkey aborted.
+12-09 10:26:38.731  1882  1882 I app_process: System.exit called, status: -4
+12-09 10:26:38.731  1882  1882 I AndroidRuntime: VM exiting with result code -4.
+12-09 10:26:39.489  1546  1567 I android.camera: Waiting for a blocking GC ProfileSaver
+12-09 10:26:39.649  1661  1683 I timeinitialize: Waiting for a blocking GC ProfileSaver
+12-09 10:26:39.724  1715  1736 I m.android.shel: Waiting for a blocking GC ProfileSaver
+12-09 10:26:39.784  1769  1791 I .quicksearchbo: Waiting for a blocking GC ProfileSaver
+12-09 10:26:40.574   291   344 E SELinuxJNI: fileSelabelLookup => SELinux is disabled
+12-09 10:26:40.574   291   344 E PackageSettings: Failed to get SELinux context for /data/system/packages.list
+12-09 10:26:40.575   291   344 E PackageSettings: Failed to set packages.list SELinux context
+12-09 10:26:40.808   291   610 W OverlayManager: service 'idmap' died
+12-09 10:26:41.011   291   322 W Looper  : Slow dispatch took 204ms android.fg h=android.os.Handler c=com.android.server.om.-$$Lambda$IdmapDaemon$Connection$4U-n0RSv1BPv15mvu8B8zXARcpk@d700ab8 m=0
+12-09 10:26:41.539  1839  1861 I .localtranspor: Waiting for a blocking GC ProfileSaver
+12-09 10:26:42.083   462   462 V AvrcpMediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-09 10:26:42.083   462   462 D AvrcpMediaPlayerList: Name of package changed: com.android.camera2
+12-09 10:26:42.083   291   322 I RoleManagerService: Granting default roles...
+12-09 10:26:42.084   291   370 I InputReader: Reconfiguring input devices, changes=KEYBOARD_LAYOUTS | 
+12-09 10:26:42.084   291   291 I Telecom : DefaultDialerCache: Refreshing default dialer for user 0: now null: DDC.oR@AB0
+12-09 10:26:42.085   462   462 V AvrcpMediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-09 10:26:42.085   462   462 D AvrcpMediaPlayerList: Name of package changed: com.android.provision
+12-09 10:26:42.085   291   370 I InputReader: Reconfiguring input devices, changes=KEYBOARD_LAYOUTS | 
+12-09 10:26:42.085   534   564 I PermissionControllerServiceImpl: Updating user sensitive for uid 10101
+12-09 10:26:42.086   291   291 I Telecom : DefaultDialerCache: Refreshing default dialer for user 0: now null: DDC.oR@AB4
+12-09 10:26:42.086   844   844 E PhoneInterfaceManager: [PhoneIntfMgr] getCarrierPackageNamesForIntentAndPhone: No UICC
+12-09 10:26:42.086   844   844 D CarrierSvcBindHelper: No carrier app for: 0
+12-09 10:26:42.086   534   564 I PermissionControllerServiceImpl: Updating user sensitive for uid 10105
+12-09 10:26:42.088   462   462 V AvrcpMediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-09 10:26:42.088   462   462 D AvrcpMediaPlayerList: Name of package changed: com.android.calendar
+12-09 10:26:42.088   844   844 E PhoneInterfaceManager: [PhoneIntfMgr] getCarrierPackageNamesForIntentAndPhone: No UICC
+12-09 10:26:42.088   844   844 D CarrierSvcBindHelper: No carrier app for: 0
+12-09 10:26:42.089   462   462 V AvrcpMediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-09 10:26:42.089   462   462 D AvrcpMediaPlayerList: Name of package changed: com.android.gallery3d
+12-09 10:26:42.089   462   462 V AvrcpMediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-09 10:26:42.089   462   462 D AvrcpMediaPlayerList: Name of package changed: com.android.inputmethod.latin
+12-09 10:26:42.089   462   462 V AvrcpMediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-09 10:26:42.089   462   462 D AvrcpMediaPlayerList: Name of package changed: com.android.settings
+12-09 10:26:42.089   291   370 I InputReader: Reconfiguring input devices, changes=KEYBOARD_LAYOUTS | 
+12-09 10:26:42.090   291   370 I InputReader: Reconfiguring input devices, changes=KEYBOARD_LAYOUTS | 
+12-09 10:26:42.091   534   564 I PermissionControllerServiceImpl: Updating user sensitive for uid 10096
+12-09 10:26:42.091   291   291 I Telecom : DefaultDialerCache: Refreshing default dialer for user 0: now null: DDC.oR@AB8
+12-09 10:26:42.091   291   370 I InputReader: Reconfiguring input devices, changes=KEYBOARD_LAYOUTS | 
+12-09 10:26:42.092   291   370 I InputReader: Reconfiguring input devices, changes=KEYBOARD_LAYOUTS | 
+12-09 10:26:42.094   462   462 V AvrcpMediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-09 10:26:42.094   462   462 D AvrcpMediaPlayerList: Name of package changed: com.android.systemui
+12-09 10:26:42.095   291   370 I InputReader: Reconfiguring input devices, changes=KEYBOARD_LAYOUTS | 
+12-09 10:26:42.095   291   291 I Telecom : DefaultDialerCache: Refreshing default dialer for user 0: now null: DDC.oR@ACA
+12-09 10:26:42.096   534   564 I PermissionControllerServiceImpl: Updating user sensitive for uid 10097
+12-09 10:26:42.096   534   564 I PermissionControllerServiceImpl: Updating user sensitive for uid 10104
+12-09 10:26:42.097   291   370 I InputReader: Reconfiguring input devices, changes=KEYBOARD_LAYOUTS | 
+12-09 10:26:42.098   291   291 I Telecom : DefaultDialerCache: Refreshing default dialer for user 0: now null: DDC.oR@ACE
+12-09 10:26:42.098   291   370 I InputReader: Reconfiguring input devices, changes=KEYBOARD_LAYOUTS | 
+12-09 10:26:42.098   844   844 E PhoneInterfaceManager: [PhoneIntfMgr] getCarrierPackageNamesForIntentAndPhone: No UICC
+12-09 10:26:42.098   844   844 D CarrierSvcBindHelper: No carrier app for: 0
+12-09 10:26:42.098   462   462 V AvrcpMediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-09 10:26:42.098   462   462 D AvrcpMediaPlayerList: Name of package changed: com.android.permissioncontroller
+12-09 10:26:42.098   462   462 V AvrcpMediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-09 10:26:42.098   462   462 D AvrcpMediaPlayerList: Name of package changed: com.android.traceur
+12-09 10:26:42.099   291   330 W VoiceInteractionManager: no available voice interaction services found for user 0
+12-09 10:26:42.100   291   291 I Telecom : DefaultDialerCache: Refreshing default dialer for user 0: now null: DDC.oR@ACI
+12-09 10:26:42.100   534   574 I PermissionControllerServiceImpl: Updating user sensitive for uid 1000
+12-09 10:26:42.102   291   291 I Telecom : DefaultDialerCache: Refreshing default dialer for user 0: now null: DDC.oR@ACM
+12-09 10:26:42.103   844   844 E PhoneInterfaceManager: [PhoneIntfMgr] getCarrierPackageNamesForIntentAndPhone: No UICC
+12-09 10:26:42.103   534   780 W Role    : Cannot get ApplicationInfo for default holder: com.android.messaging
+12-09 10:26:42.103   844   844 D CarrierSvcBindHelper: No carrier app for: 0
+12-09 10:26:42.103   534   574 I PermissionControllerServiceImpl: Updating user sensitive for uid 10109
+12-09 10:26:42.107   291   291 I Telecom : DefaultDialerCache: Refreshing default dialer for user 0: now null: DDC.oR@ACQ
+12-09 10:26:42.109   291   291 I Telecom : DefaultDialerCache: Refreshing default dialer for user 0: now null: DDC.oR@ACU
+12-09 10:26:42.109   291   330 W VoiceInteractionManager: no available voice interaction services found for user 0
+12-09 10:26:42.110   844   844 E PhoneInterfaceManager: [PhoneIntfMgr] getCarrierPackageNamesForIntentAndPhone: No UICC
+12-09 10:26:42.110   844   844 D CarrierSvcBindHelper: No carrier app for: 0
+12-09 10:26:42.111   534  1836 I PermissionControllerServiceImpl: Updating user sensitive for uid 10115
+12-09 10:26:42.111   534   780 W Role    : Cannot get ApplicationInfo for default holder: com.android.dialer
+12-09 10:26:42.111   534  1836 I PermissionControllerServiceImpl: Updating user sensitive for uid 10090
+12-09 10:26:42.114   844   844 E PhoneInterfaceManager: [PhoneIntfMgr] getCarrierPackageNamesForIntentAndPhone: No UICC
+12-09 10:26:42.114   844   844 D CarrierSvcBindHelper: No carrier app for: 0
+12-09 10:26:42.117   844   844 E PhoneInterfaceManager: [PhoneIntfMgr] getCarrierPackageNamesForIntentAndPhone: No UICC
+12-09 10:26:42.117   844   844 D CarrierSvcBindHelper: No carrier app for: 0
+12-09 10:26:42.119   844   844 E PhoneInterfaceManager: [PhoneIntfMgr] getCarrierPackageNamesForIntentAndPhone: No UICC
+12-09 10:26:42.119   844   844 D CarrierSvcBindHelper: No carrier app for: 0
+12-09 10:26:42.122   844   844 E PhoneInterfaceManager: [PhoneIntfMgr] getCarrierPackageNamesForIntentAndPhone: No UICC
+12-09 10:26:42.122   844   844 D CarrierSvcBindHelper: No carrier app for: 0
+12-09 10:26:42.129   291   330 E system_server: No package ID 7f found for ID 0x7f080272.
+12-09 10:26:42.129   291   330 E system_server: No package ID 7f found for ID 0x7f12130e.
+12-09 10:26:42.129   291   330 E system_server: No package ID 7f found for ID 0x7f080271.
+12-09 10:26:42.129   291   330 E system_server: No package ID 7f found for ID 0x7f1205a4.
+12-09 10:26:42.129   291   330 E system_server: No package ID 7f found for ID 0x7f080270.
+12-09 10:26:42.129   291   330 E system_server: No package ID 7f found for ID 0x7f120c44.
+12-09 10:26:42.131   743   793 D ModelWriter: removing items from db com.android.camera2
+12-09 10:26:42.131   743   793 D ModelWriter: java.lang.Exception
+12-09 10:26:42.131   743   793 D ModelWriter: 	at com.android.launcher3.model.ModelWriter.deleteItemsFromDatabase(ModelWriter.java:272)
+12-09 10:26:42.131   743   793 D ModelWriter: 	at com.android.launcher3.model.ModelWriter.deleteItemsFromDatabase(ModelWriter.java:262)
+12-09 10:26:42.131   743   793 D ModelWriter: 	at com.android.launcher3.model.BaseModelUpdateTask.deleteAndBindComponentsRemoved(BaseModelUpdateTask.java:111)
+12-09 10:26:42.131   743   793 D ModelWriter: 	at com.android.launcher3.model.PackageUpdatedTask.execute(PackageUpdatedTask.java:323)
+12-09 10:26:42.131   743   793 D ModelWriter: 	at com.android.launcher3.model.BaseModelUpdateTask.run(BaseModelUpdateTask.java:67)
+12-09 10:26:42.131   743   793 D ModelWriter: 	at android.os.Handler.handleCallback(Handler.java:938)
+12-09 10:26:42.131   743   793 D ModelWriter: 	at android.os.Handler.dispatchMessage(Handler.java:99)
+12-09 10:26:42.131   743   793 D ModelWriter: 	at android.os.Looper.loop(Looper.java:223)
+12-09 10:26:42.131   743   793 D ModelWriter: 	at android.os.HandlerThread.run(HandlerThread.java:67)
+12-09 10:26:42.136   291   330 I chatty  : uid=1000(system) android.bg identical 6 lines
+12-09 10:26:42.137   291   330 W VoiceInteractionManager: no available voice interaction services found for user 0
+12-09 10:26:42.149   743   793 D ModelWriter: removing items from db 
+12-09 10:26:42.149   743   793 D ModelWriter: java.lang.Exception
+12-09 10:26:42.149   743   793 D ModelWriter: 	at com.android.launcher3.model.ModelWriter.deleteItemsFromDatabase(ModelWriter.java:272)
+12-09 10:26:42.149   743   793 D ModelWriter: 	at com.android.launcher3.model.ModelWriter.deleteItemsFromDatabase(ModelWriter.java:262)
+12-09 10:26:42.149   743   793 D ModelWriter: 	at com.android.launcher3.model.BaseModelUpdateTask.deleteAndBindComponentsRemoved(BaseModelUpdateTask.java:111)
+12-09 10:26:42.149   743   793 D ModelWriter: 	at com.android.launcher3.model.PackageUpdatedTask.execute(PackageUpdatedTask.java:323)
+12-09 10:26:42.149   743   793 D ModelWriter: 	at com.android.launcher3.model.BaseModelUpdateTask.run(BaseModelUpdateTask.java:67)
+12-09 10:26:42.149   743   793 D ModelWriter: 	at android.os.Handler.handleCallback(Handler.java:938)
+12-09 10:26:42.149   743   793 D ModelWriter: 	at android.os.Handler.dispatchMessage(Handler.java:99)
+12-09 10:26:42.149   743   793 D ModelWriter: 	at android.os.Looper.loop(Looper.java:223)
+12-09 10:26:42.149   743   793 D ModelWriter: 	at android.os.HandlerThread.run(HandlerThread.java:67)
+12-09 10:26:42.194  1068  1068 I InputAttributes: InputType.TYPE_NULL is specified
+12-09 10:26:43.699   462   462 D AvrcpBrowsablePlayerConnector: Received a message: msg.what=2
+12-09 10:26:43.699   462   462 V AvrcpBrowsablePlayerConnector: Timed out waiting for players
+12-09 10:26:43.699   462   462 I AvrcpBrowsablePlayerConnector: Successfully connected to 0 browsable players.
+12-09 10:26:43.699   462   462 I AvrcpMediaPlayerList: init: Browsable Player list size is 0
+12-09 10:26:43.699   462   462 D AvrcpMediaPlayerList: Initializing list of current media players
+12-09 10:26:44.234  1068  1068 I LatinIME: Timeout waiting for dictionary load
+12-09 10:26:46.269  1119  1119 D CompatibilityChangeReporter: Compat change id reported: 150939131; UID 10103; state: DISABLED
+12-09 10:26:47.127   291   324 I DropBoxManagerService: add tag=system_server_strictmode isTagEnabled=true flags=0x2
+12-09 10:26:53.009   766   983 E TcpSocketTracker: Expect to get family 10 SOCK_DIAG_BY_FAMILY message but get 2
+12-09 10:26:53.009   766   983 E TcpSocketTracker: Expect to get family 2 SOCK_DIAG_BY_FAMILY message but get 2
