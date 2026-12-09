@@ -41,11 +41,12 @@ jobs:
           adb -s localhost:5555 shell getprop ro.product.cpu.abilist
           adb -s localhost:5555 shell getprop ro.build.version.release
 
-      - name: Download BOTH split APKs
+      - name: Download BOTH split APKs (public direct URL, no cross-repo token needed)
         run: |
-          gh release download subway-mod --pattern "SubwaySurfers_base_MOD.apk" -D . --repo justaguyLV/game-mod-menus
-          gh release download subway-mod --pattern "SubwaySurfers_armv7a_MOD.apk" -D . --repo justaguyLV/game-mod-menus
+          curl -sL -o SubwaySurfers_base_MOD.apk https://github.com/justaguyLV/game-mod-menus/releases/download/subway-mod/SubwaySurfers_base_MOD.apk
+          curl -sL -o SubwaySurfers_armv7a_MOD.apk https://github.com/justaguyLV/game-mod-menus/releases/download/subway-mod/SubwaySurfers_armv7a_MOD.apk
           ls -lh SubwaySurfers_*.apk
+          file SubwaySurfers_*.apk
 
       - name: Install both as ONE split app (install-multiple)
         run: |
