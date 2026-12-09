@@ -11,9 +11,9 @@ jobs:
   test:
     runs-on: ubuntu-24.04
     timeout-minutes: 55
-    env:
-      GH_TOKEN: ${{ secrets.CROSS_REPO_TOKEN }}
     steps:
+      - uses: actions/checkout@v4
+
       - name: Enable KVM
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
@@ -53,6 +53,8 @@ jobs:
           echo "booted"
 
       - name: Download and unpack the Subway Surfers .apks
+        env:
+          GH_TOKEN: ${{ secrets.CROSS_REPO_TOKEN }}
         run: |
           RESP=$(curl -s -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/justaguyLV/game-mod-menus/releases/tags/${{ inputs.apk_release }}")
           AID=$(echo "$RESP" | python3 -c "import sys,json; a=[x['id'] for x in json.load(sys.stdin).get('assets',[]) if x['name'].endswith('.apks')]; print(a[0])")
@@ -66,49 +68,28 @@ jobs:
         run: |
           adb logcat -c
           echo "=== install-multiple ==="
-          adb install-multiple -r splits/*.apk 2>&1 | tee install.log
+          adb install-multiple -r splits/*.apk > install.log 2>&1 || true
+          cat install.log
           sleep 5
           echo "=== launch ==="
-          adb shell am start -n com.kiloo.subwaysurf/com.sybogames.chili.multidex.ChiliMultidexSupportActivity 2>&1 | tee launch.log || adb shell monkey -p com.kiloo.subwaysurf 1 || true
+          adb shell am start -n com.kiloo.subwaysurf/com.sybogames.chili.multidex.ChiliMultidexSupportActivity > launch.log 2>&1 || adb shell monkey -p com.kiloo.subwaysurf 1 >> launch.log 2>&1 || true
+          cat launch.log
           sleep 45
           adb logcat -d > full_logcat.txt 2>&1
           echo "=== KEY LINES ==="
-          grep -E "FATAL|AndroidRuntime|signal |dlopen|JNI|frida|SSMOD|il2cpp" full_logcat.txt | head -150
-          echo "=== STACK TRACE ==="
-          grep -A 60 "FATAL EXCEPTION" full_logcat.txt | head -150
-          echo "=== pull ssmod.log if present ==="
-          adb pull /storage/emulated/0/Android/data/com.kiloo.subwaysurf/files/ssmod.log ssmod.log 2>&1 || echo "no ssmod.log yet"
+          grep -E "FATAL|AndroidRuntime|signal |dlopen|JNI|frida|SSMOD|il2cpp" full_logcat.txt | head -150 || true
+          adb pull /storage/emulated/0/Android/data/com.kiloo.subwaysurf/files/ssmod.log ssmod.log 2>&1 || echo "no ssmod.log yet" > ssmod.log
 
       - name: Save results via raw curl + contents API (no gh CLI)
         if: always()
         run: |
-          set +e
           touch full_logcat.txt install.log launch.log
           [ -f ssmod.log ] || touch ssmod.log
-          echo "=== files to push ==="
           ls -la full_logcat.txt install.log launch.log ssmod.log
           TOKEN="${{ secrets.MY_PAT }}"
           REPO="justaguyLV/game-mod-menus"
-          push() {
-            local path="debug/$1"
-            local msg="Test run ${{ github.run_id }}: $1"
-            local sha
-            sha=$(curl -s -H "Authorization: Bearer $TOKEN" "https://api.github.com/repos/$REPO/contents/$path?ref=main" | python3 -c "import sys,json
-try: print(json.load(sys.stdin).get('sha',''))
-except: print('')")
-            python3 - "$path" "$msg" "$sha" "$1" > /tmp/body.json <<'PYEOF'
-import sys, json, base64
-path, msg, sha, localfile = sys.argv[1:5]
-d = {"message": msg, "branch": "main", "content": base64.b64encode(open(localfile, "rb").read()).decode()}
-if sha: d["sha"] = sha
-print(json.dumps(d))
-PYEOF
-            curl -s -X PUT -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json" \
-              -d @/tmp/body.json "https://api.github.com/repos/$REPO/contents/$path"
-            echo
-          }
-          push full_logcat.txt
-          push install.log
-          push launch.log
-          push ssmod.log
-          echo "done"
+          RUNID="${{ github.run_id }}"
+          python3 push_debug_file.py "$TOKEN" "$REPO" "debug/full_logcat.txt" "full_logcat.txt" "Test run $RUNID: logcat"
+          python3 push_debug_file.py "$TOKEN" "$REPO" "debug/install.log" "install.log" "Test run $RUNID: install log"
+          python3 push_debug_file.py "$TOKEN" "$REPO" "debug/launch.log" "launch.log" "Test run $RUNID: launch log"
+          python3 push_debug_file.py "$TOKEN" "$REPO" "debug/ssmod.log" "ssmod.log" "Test run $RUNID: ssmod log"
