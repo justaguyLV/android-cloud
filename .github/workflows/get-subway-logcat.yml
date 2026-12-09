@@ -27,15 +27,15 @@ jobs:
           sudo modprobe ashmem_linux || true
           which adb || sudo apt-get install -y adb
 
-      - name: Start Redroid Android 11 (arm translation via x86? use arm64 image)
+      - name: Start Redroid Android 11
         run: |
+          set +e
           docker run -itd --rm --privileged --name redroid -p 5555:5555 \
             redroid/redroid:11.0.0-latest \
             androidboot.redroid_width=540 androidboot.redroid_height=960 \
             androidboot.redroid_dpi=240 androidboot.redroid_fps=30 \
             androidboot.redroid_gpu_mode=guest androidboot.use_memfd=true
           adb start-server
-          echo "Waiting for boot..."
           for i in $(seq 1 80); do
             adb connect localhost:5555 >/dev/null 2>&1
             BOOT=$(adb -s localhost:5555 shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')
@@ -45,53 +45,68 @@ jobs:
           adb -s localhost:5555 shell getprop ro.product.cpu.abilist
           adb -s localhost:5555 shell getprop ro.build.version.release
 
-      - name: Download BOTH split APKs (public direct URL, no cross-repo token needed)
+      - name: Download BOTH split APKs (modded)
+        continue-on-error: true
         run: |
+          set +e
           curl -sL -o SubwaySurfers_base_MOD.apk https://github.com/justaguyLV/game-mod-menus/releases/download/subway-mod/SubwaySurfers_base_MOD.apk
           curl -sL -o SubwaySurfers_armv7a_MOD.apk https://github.com/justaguyLV/game-mod-menus/releases/download/subway-mod/SubwaySurfers_armv7a_MOD.apk
           ls -lh SubwaySurfers_*.apk
+          file SubwaySurfers_*.apk
 
-      - name: Control test - install ORIGINAL unmodified apks bundle first
+      - name: Download ORIGINAL unmodified apks (control test)
+        continue-on-error: true
         run: |
-          ADB="adb -s localhost:5555"
-          curl -sL -o original.apks https://github.com/justaguyLV/game-mod-menus/releases/download/%D9%84%D9%88%D9%8A%D8%BA%D8%AA%D8%AA%D8%A8%D8%A7%D9%8A%D8%B9%D8%A8/Subway.Surf_3.72.20.apks
+          set +e
+          curl -sL -o original.apks "https://github.com/justaguyLV/game-mod-menus/releases/download/%D9%84%D9%88%D9%8A%D8%BA%D8%AA%D8%AA%D8%A8%D8%A7%D9%8A%D8%B9%D8%A8/Subway.Surf_3.72.20.apks"
+          ls -lh original.apks
           mkdir -p orig_extracted
           unzip -o -q original.apks -d orig_extracted
           ls -lh orig_extracted
-          echo "=== Installing ORIGINAL (control test) ==="
-          $ADB install-multiple -r orig_extracted/base.apk orig_extracted/split_config.armeabi_v7a.apk 2>&1 | tee install_original.log
-          cat install_original.log
-          $ADB uninstall com.kiloo.subwaysurf 2>&1 || true
 
-      - name: Install both as ONE split app (install-multiple)
+      - name: Install ORIGINAL (control test)
+        continue-on-error: true
         run: |
+          set +e
           ADB="adb -s localhost:5555"
-          $ADB install-multiple -r SubwaySurfers_base_MOD.apk SubwaySurfers_armv7a_MOD.apk 2>&1 | tee install.log
-          echo "=== INSTALL LOG ==="
+          $ADB uninstall com.kiloo.subwaysurf > /dev/null 2>&1
+          $ADB install-multiple -r orig_extracted/base.apk orig_extracted/split_config.armeabi_v7a.apk > install_original.log 2>&1
+          echo "=== ORIGINAL INSTALL RESULT ==="
+          cat install_original.log
+          $ADB uninstall com.kiloo.subwaysurf > /dev/null 2>&1
+
+      - name: Install MODDED (actual test)
+        continue-on-error: true
+        run: |
+          set +e
+          ADB="adb -s localhost:5555"
+          $ADB install-multiple -r SubwaySurfers_base_MOD.apk SubwaySurfers_armv7a_MOD.apk > install.log 2>&1
+          echo "=== MODDED INSTALL RESULT ==="
           cat install.log
 
-      - name: Clear logcat, launch, capture crash
+      - name: Clear logcat, launch, capture crash (if modded install succeeded)
+        continue-on-error: true
         run: |
+          set +e
           ADB="adb -s localhost:5555"
           $ADB logcat -c
           sleep 2
-          echo "=== Launching ==="
-          $ADB shell monkey -p com.kiloo.subwaysurf -c android.intent.category.LAUNCHER 1 2>&1 || true
+          $ADB shell monkey -p com.kiloo.subwaysurf -c android.intent.category.LAUNCHER 1 2>&1
           sleep 15
-          echo "=== FULL LOGCAT ==="
           $ADB logcat -d > full_logcat.txt
           echo "=== FATAL / CRASH LINES ==="
           grep -E "FATAL|AndroidRuntime|signal|SIGSEGV|libc |Abort message|backtrace|tombstone|il2cpp|frida|kiloo|subwaysurf" full_logcat.txt | head -150
 
-      - name: Commit logs into this repo (readable via contents API, no blob storage)
+      - name: Commit all logs into this repo
         if: always()
         run: |
+          set +e
           mkdir -p debug
-          cp full_logcat.txt debug/subway_full_logcat.txt 2>/dev/null || echo "no logcat" > debug/subway_full_logcat.txt
-          cp install.log debug/subway_install.log 2>/dev/null || echo "no install log" > debug/subway_install.log
-          cp install_original.log debug/subway_install_original.log 2>/dev/null || echo "no original install log" > debug/subway_install_original.log
+          [ -f full_logcat.txt ] && cp full_logcat.txt debug/subway_full_logcat.txt || echo "no logcat" > debug/subway_full_logcat.txt
+          [ -f install.log ] && cp install.log debug/subway_install.log || echo "no install log" > debug/subway_install.log
+          [ -f install_original.log ] && cp install_original.log debug/subway_install_original.log || echo "no original install log" > debug/subway_install_original.log
           git config user.name "github-actions"
           git config user.email "actions@github.com"
-          git add debug/subway_full_logcat.txt debug/subway_install.log
-          git commit -m "subway crash logs 20261209T050548Z" || echo "nothing to commit"
-          git push || echo "push failed"
+          git add debug/subway_full_logcat.txt debug/subway_install.log debug/subway_install_original.log
+          git commit -m "subway crash logs $(date -u +%Y%m%dT%H%M%SZ)"
+          git push
