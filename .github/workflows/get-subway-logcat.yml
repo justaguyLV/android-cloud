@@ -1,0 +1,73 @@
+name: Get Subway Crash Logcat
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  logcat:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Free disk space
+        run: |
+          sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/.ghcup /usr/local/share/boost /usr/share/swift /usr/local/julia* /opt/hostedtoolcache/CodeQL /usr/local/share/powershell /opt/microsoft || true
+
+      - name: Binder kernel modules
+        run: |
+          set +e
+          sudo apt-get update -y -q
+          sudo apt-get install -y -q linux-modules-extra-$(uname -r) || true
+          sudo modprobe binder_linux devices="binder,hwbinder,vndbinder" || true
+          sudo modprobe ashmem_linux || true
+          which adb || sudo apt-get install -y adb
+
+      - name: Start Redroid Android 11 (arm translation via x86? use arm64 image)
+        run: |
+          docker run -itd --rm --privileged --name redroid -p 5555:5555 \
+            redroid/redroid:11.0.0-latest \
+            androidboot.redroid_width=540 androidboot.redroid_height=960 \
+            androidboot.redroid_dpi=240 androidboot.redroid_fps=30 \
+            androidboot.redroid_gpu_mode=guest androidboot.use_memfd=true
+          adb start-server
+          echo "Waiting for boot..."
+          for i in $(seq 1 80); do
+            adb connect localhost:5555 >/dev/null 2>&1
+            BOOT=$(adb -s localhost:5555 shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')
+            [ "$BOOT" = "1" ] && { echo "Booted at $i"; break; }
+            sleep 3
+          done
+          adb -s localhost:5555 shell getprop ro.product.cpu.abilist
+          adb -s localhost:5555 shell getprop ro.build.version.release
+
+      - name: Download BOTH split APKs
+        run: |
+          gh release download subway-mod --pattern "SubwaySurfers_base_MOD.apk" -D . --repo justaguyLV/game-mod-menus
+          gh release download subway-mod --pattern "SubwaySurfers_armv7a_MOD.apk" -D . --repo justaguyLV/game-mod-menus
+          ls -lh SubwaySurfers_*.apk
+
+      - name: Install both as ONE split app (install-multiple)
+        run: |
+          ADB="adb -s localhost:5555"
+          $ADB install-multiple -r SubwaySurfers_base_MOD.apk SubwaySurfers_armv7a_MOD.apk 2>&1 | tee install.log
+          echo "=== INSTALL LOG ==="
+          cat install.log
+
+      - name: Clear logcat, launch, capture crash
+        run: |
+          ADB="adb -s localhost:5555"
+          $ADB logcat -c
+          sleep 2
+          echo "=== Launching ==="
+          $ADB shell monkey -p com.kiloo.subwaysurf -c android.intent.category.LAUNCHER 1 2>&1 || true
+          sleep 15
+          echo "=== FULL LOGCAT ==="
+          $ADB logcat -d > full_logcat.txt
+          echo "=== FATAL / CRASH LINES ==="
+          grep -E "FATAL|AndroidRuntime|signal|SIGSEGV|libc |Abort message|backtrace|tombstone|il2cpp|frida|kiloo|subwaysurf" full_logcat.txt | head -150
+
+      - name: Save logcat + install log to release
+        if: always()
+        run: |
+          gh release upload subway-mod full_logcat.txt install.log --clobber --repo justaguyLV/game-mod-menus || true
