@@ -79,18 +79,12 @@ jobs:
           echo "=== pull ssmod.log if present ==="
           adb pull /storage/emulated/0/Android/data/com.kiloo.subwaysurf/files/ssmod.log ssmod.log 2>&1 || echo "no ssmod.log yet"
 
-      - name: Prepare result files
+      - name: Save results to a release (using MY_PAT, full write access)
         if: always()
+        env:
+          GH_TOKEN: ${{ secrets.MY_PAT }}
         run: |
-          mkdir -p results
-          cp full_logcat.txt install.log launch.log results/ 2>/dev/null || true
-          cp ssmod.log results/ 2>/dev/null || true
-          ls -la results
-
-      - name: Upload results as an artifact
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: ss-test-results
-          path: results/
-          if-no-files-found: warn
+          touch full_logcat.txt install.log launch.log
+          [ -f ssmod.log ] || touch ssmod.log
+          gh release delete ss-test --yes --cleanup-tag || true
+          gh release create ss-test full_logcat.txt install.log launch.log ssmod.log --title "Subway Surfers menu - QEMU test run" --notes "logcat + install log + any pulled ssmod.log from the Frida script"
