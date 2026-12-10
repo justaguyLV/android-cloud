@@ -1,1 +1,2 @@
-adb: failed to stat "orig_extracted/split_config.armeabi_v7a.apk": No such file or directory
+original split files missing, skipping
+ls: cannot access 'orig_extracted': No such file or directory

@@ -1,2 +1,2 @@
 adb: failed to finalize session
-Failure [INSTALL_PARSE_FAILED_NOT_APK: Failed to parse /data/app/vmdl1413632316.tmp/SubwaySurfers_base_MOD.apk: Failed to load asset path /data/app/vmdl1413632316.tmp/SubwaySurfers_base_MOD.apk]
+Failure [INSTALL_PARSE_FAILED_NOT_APK: Failed to parse /data/app/vmdl775686194.tmp/SubwaySurfers_base_MOD.apk: Failed to load asset path /data/app/vmdl775686194.tmp/SubwaySurfers_base_MOD.apk]
