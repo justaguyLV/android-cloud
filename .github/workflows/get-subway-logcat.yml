@@ -58,14 +58,17 @@ jobs:
         continue-on-error: true
         run: |
           set +e
-          curl -sL -w "HTTPSTATUS:%{http_code} SIZE:%{size_download}\n" -o original.apks https://github.com/justaguyLV/game-mod-menus/releases/download/subway-original/Subway.Surf_original.apks
-          echo "curl exit: $?"
-          ls -lh original.apks
-          file original.apks
-          mkdir -p orig_extracted
-          unzip -o original.apks -d orig_extracted
-          echo "unzip exit: $?"
-          ls -lh orig_extracted
+          {
+            curl -sL -w "HTTPSTATUS:%{http_code} SIZE:%{size_download}\n" -o original.apks https://github.com/justaguyLV/game-mod-menus/releases/download/subway-original/Subway.Surf_original.apks
+            echo "curl exit: $?"
+            ls -lh original.apks
+            file original.apks
+            mkdir -p orig_extracted
+            unzip -o original.apks -d orig_extracted
+            echo "unzip exit: $?"
+            ls -lh orig_extracted
+          } > download_debug.log 2>&1
+          cat download_debug.log
 
       - name: Install ORIGINAL (control test)
         continue-on-error: true
@@ -110,8 +113,9 @@ jobs:
           [ -f full_logcat.txt ] && cp full_logcat.txt debug/subway_full_logcat.txt || echo "no logcat" > debug/subway_full_logcat.txt
           [ -f install.log ] && cp install.log debug/subway_install.log || echo "no install log" > debug/subway_install.log
           [ -f install_original.log ] && cp install_original.log debug/subway_install_original.log || echo "no original install log" > debug/subway_install_original.log
+          [ -f download_debug.log ] && cp download_debug.log debug/subway_download_debug.log || echo "no download debug" > debug/subway_download_debug.log
           git config user.name "github-actions"
           git config user.email "actions@github.com"
-          git add debug/subway_full_logcat.txt debug/subway_install.log debug/subway_install_original.log
+          git add debug/subway_full_logcat.txt debug/subway_install.log debug/subway_install_original.log debug/subway_download_debug.log
           git commit -m "subway crash logs $(date -u +%Y%m%dT%H%M%SZ)"
           git push
