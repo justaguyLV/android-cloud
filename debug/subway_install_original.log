@@ -1,2 +1,4 @@
 original split files missing, skipping
-ls: cannot access 'orig_extracted': No such file or directory
+total 8
+drwxr-xr-x 2 runner runner 4096 Dec 10 20:02 .
+drwxr-xr-x 6 runner runner 4096 Dec 10 20:02 ..
