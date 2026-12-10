@@ -1,0 +1,13 @@
+HTTPSTATUS:404 SIZE:9
+curl exit: 0
+-rw-r--r-- 1 runner runner 9 Dec 10 20:07 original.apks
+original.apks: ASCII text, with no line terminators
+Archive:  original.apks
+  End-of-central-directory signature not found.  Either this file is not
+  a zipfile, or it constitutes one disk of a multi-part archive.  In the
+  latter case the central directory and zipfile comment will be found on
+  the last disk(s) of this archive.
+unzip:  cannot find zipfile directory in one of original.apks or
+        original.apks.zip, and cannot find original.apks.ZIP, period.
+unzip exit: 9
+total 0
