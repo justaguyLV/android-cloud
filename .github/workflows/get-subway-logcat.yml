@@ -54,20 +54,16 @@ jobs:
           ls -lh SubwaySurfers_*.apk
           file SubwaySurfers_*.apk
 
-      - name: Resolve + download ORIGINAL unmodified apks (control test)
+      - name: Download ORIGINAL unmodified apks (ascii tag, control test)
         continue-on-error: true
         run: |
           set +e
-          python3 resolve_url.py
-          if [ -f resolved_url.txt ]; then
-            URL=$(cat resolved_url.txt)
-            curl -sL -o original.apks "$URL"
-            ls -lh original.apks
-            file original.apks
-            mkdir -p orig_extracted
-            unzip -o -q original.apks -d orig_extracted 2>&1
-            ls -lh orig_extracted
-          fi
+          curl -sL -o original.apks https://github.com/justaguyLV/game-mod-menus/releases/download/subway-original/Subway.Surf_original.apks
+          ls -lh original.apks
+          file original.apks
+          mkdir -p orig_extracted
+          unzip -o -q original.apks -d orig_extracted 2>&1
+          ls -lh orig_extracted
 
       - name: Install ORIGINAL (control test)
         continue-on-error: true
