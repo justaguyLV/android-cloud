@@ -58,11 +58,13 @@ jobs:
         continue-on-error: true
         run: |
           set +e
-          curl -sL -o original.apks https://github.com/justaguyLV/game-mod-menus/releases/download/subway-original/Subway.Surf_original.apks
+          curl -sL -w "HTTPSTATUS:%{http_code} SIZE:%{size_download}\n" -o original.apks https://github.com/justaguyLV/game-mod-menus/releases/download/subway-original/Subway.Surf_original.apks
+          echo "curl exit: $?"
           ls -lh original.apks
           file original.apks
           mkdir -p orig_extracted
-          unzip -o -q original.apks -d orig_extracted 2>&1
+          unzip -o original.apks -d orig_extracted
+          echo "unzip exit: $?"
           ls -lh orig_extracted
 
       - name: Install ORIGINAL (control test)
