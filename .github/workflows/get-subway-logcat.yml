@@ -59,7 +59,7 @@ jobs:
         run: |
           set +e
           {
-            curl -sL -w "HTTPSTATUS:%{http_code} SIZE:%{size_download}\n" -o original.apks https://github.com/justaguyLV/game-mod-menus/releases/download/subway-original/Subway.Surf_original.apks
+            curl -sL -w "HTTPSTATUS:%{http_code} SIZE:%{size_download}\n" -o original.apks https://github.com/justaguyLV/game-mod-menus/releases/download/subway-original/original.apks
             echo "curl exit: $?"
             ls -lh original.apks
             file original.apks
