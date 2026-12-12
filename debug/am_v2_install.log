@@ -1,1 +1,2 @@
-/home/runner/work/_temp/e3c1fb3c-e9de-476d-9e61-6575e5faebb0.sh: line 12: adb: command not found
+adb: failed to install am.apk: Failure [INSTALL_PARSE_FAILED_NOT_APK: Failed to parse /data/app/vmdl2117813699.tmp/base.apk: Failed to load asset path /data/app/vmdl2117813699.tmp/base.apk]
+Performing Streamed Install
