@@ -16,7 +16,8 @@ jobs:
         run: |
           set +e
           sudo apt-get update -y -q
-          sudo apt-get install -y -q linux-modules-extra-$(uname -r) adb
+          sudo apt-get install -y -q linux-modules-extra-$(uname -r)
+          which adb || sudo apt-get install -y -q adb
           sudo modprobe binder_linux devices="binder,hwbinder,vndbinder" || true
           sudo modprobe ashmem_linux || true
       - name: Start redroid + install test
