@@ -1,0 +1,7 @@
+ro.product.cpu.abi: 
+ro.product.cpu.abilist: 
+ro.product.cpu.abilist32: 
+ro.product.cpu.abilist64: 
+ro.dalvik.vm.isa.arm: 
+ro.enable.native.bridge.exec: 
+x86_64
