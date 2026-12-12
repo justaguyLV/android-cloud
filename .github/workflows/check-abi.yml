@@ -1,0 +1,52 @@
+name: Check Redroid ABI support
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - name: Binder modules
+        run: |
+          set +e
+          sudo apt-get update -y -q
+          sudo apt-get install -y -q linux-modules-extra-$(uname -r) adb
+          sudo modprobe binder_linux devices="binder,hwbinder,vndbinder"
+          sudo modprobe ashmem_linux
+      - name: Start redroid + check abi
+        run: |
+          set +e
+          docker run -itd --rm --privileged --name redroid -p 5555:5555 redroid/redroid:11.0.0-latest
+          adb start-server
+          for i in $(seq 1 60); do
+            adb connect localhost:5555 >/dev/null 2>&1
+            BOOT=$(adb -s localhost:5555 shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')
+            [ "$BOOT" = "1" ] && break
+            sleep 3
+          done
+          {
+            echo "ro.product.cpu.abi: $(adb -s localhost:5555 shell getprop ro.product.cpu.abi)"
+            echo "ro.product.cpu.abilist: $(adb -s localhost:5555 shell getprop ro.product.cpu.abilist)"
+            echo "ro.product.cpu.abilist32: $(adb -s localhost:5555 shell getprop ro.product.cpu.abilist32)"
+            echo "ro.product.cpu.abilist64: $(adb -s localhost:5555 shell getprop ro.product.cpu.abilist64)"
+            echo "ro.dalvik.vm.isa.arm: $(adb -s localhost:5555 shell getprop ro.dalvik.vm.isa.arm)"
+            echo "ro.enable.native.bridge.exec: $(adb -s localhost:5555 shell getprop ro.enable.native.bridge.exec)"
+            uname -m
+          } > abi_report.txt
+          cat abi_report.txt
+      - name: Commit report
+        if: always()
+        run: |
+          mkdir -p debug
+          cp abi_report.txt debug/redroid_abi_report.txt
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          git add debug/redroid_abi_report.txt
+          git commit -m "abi report"
+          git push
