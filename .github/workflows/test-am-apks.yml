@@ -1,0 +1,50 @@
+name: Test After Motion apks install
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - name: Setup
+        run: |
+          set +e
+          sudo apt-get update -y -q
+          sudo apt-get install -y -q linux-modules-extra-$(uname -r) || true
+          sudo modprobe binder_linux devices="binder,hwbinder,vndbinder" || true
+          sudo modprobe ashmem_linux || true
+          which adb || sudo apt-get install -y -q adb
+      - name: Start redroid + test install
+        run: |
+          set +e
+          docker run -itd --rm --privileged --name redroid -p 5555:5555 redroid/redroid:11.0.0-latest
+          adb start-server
+          for i in $(seq 1 60); do
+            adb connect localhost:5555 >/dev/null 2>&1
+            BOOT=$(adb -s localhost:5555 shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')
+            [ "$BOOT" = "1" ] && break
+            sleep 3
+          done
+          curl -sL -o am.apks https://github.com/justaguyLV/game-mod-menus/releases/download/am-pro-unlock/AfterMotion-ProUnlock.apks
+          ls -lh am.apks
+          mkdir -p extracted
+          unzip -o -q am.apks -d extracted
+          ls -la extracted
+          adb -s localhost:5555 install-multiple -r extracted/*.apk > install.log 2>&1
+          cat install.log
+      - name: Commit result
+        if: always()
+        run: |
+          mkdir -p debug
+          cp install.log debug/am_apks_install.log 2>/dev/null || echo "no log" > debug/am_apks_install.log
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          git add debug/am_apks_install.log
+          git commit -m "am apks install test"
+          git push
