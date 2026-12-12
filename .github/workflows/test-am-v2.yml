@@ -1,0 +1,46 @@
+name: Test After Motion v2 install
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - name: Binder modules
+        run: |
+          set +e
+          sudo apt-get update -y -q
+          sudo apt-get install -y -q linux-modules-extra-$(uname -r) adb
+          sudo modprobe binder_linux devices="binder,hwbinder,vndbinder" || true
+          sudo modprobe ashmem_linux || true
+      - name: Start redroid + install test
+        run: |
+          set +e
+          docker run -itd --rm --privileged --name redroid -p 5555:5555 redroid/redroid:11.0.0-latest
+          adb start-server
+          for i in $(seq 1 60); do
+            adb connect localhost:5555 >/dev/null 2>&1
+            BOOT=$(adb -s localhost:5555 shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')
+            [ "$BOOT" = "1" ] && break
+            sleep 3
+          done
+          curl -sL -o am.apk https://github.com/justaguyLV/game-mod-menus/releases/download/am-pro-unlock/AfterMotion-ProUnlock.apk
+          ls -lh am.apk
+          adb -s localhost:5555 install -r am.apk > install.log 2>&1
+          cat install.log
+      - name: Commit result
+        if: always()
+        run: |
+          mkdir -p debug
+          cp install.log debug/am_v2_install.log 2>/dev/null || echo "no log" > debug/am_v2_install.log
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          git add debug/am_v2_install.log
+          git commit -m "am v2 install test"
+          git push
