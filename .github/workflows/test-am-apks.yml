@@ -38,6 +38,15 @@ jobs:
           ls -la extracted
           adb -s localhost:5555 install-multiple -r extracted/*.apk > install.log 2>&1
           cat install.log
+          adb -s localhost:5555 shell pm list packages | grep alightcreative > pkglist.log 2>&1
+          echo "=== pkg list ==="; cat pkglist.log
+          adb -s localhost:5555 logcat -c
+          adb -s localhost:5555 shell monkey -p com.alightcreative.motion -c android.intent.category.LAUNCHER 1 > launch.log 2>&1
+          echo "=== launch ==="; cat launch.log
+          sleep 12
+          adb -s localhost:5555 logcat -d > full_logcat.txt
+          grep -E "FATAL|AndroidRuntime|pairip|alightcreative|signal|dlopen" full_logcat.txt | head -100 > crash_summary.txt
+          echo "=== crash summary ==="; cat crash_summary.txt
       - name: Commit result
         if: always()
         run: |
