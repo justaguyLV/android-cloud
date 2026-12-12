@@ -52,8 +52,11 @@ jobs:
         run: |
           mkdir -p debug
           cp install.log debug/am_apks_install.log 2>/dev/null || echo "no log" > debug/am_apks_install.log
+          cp launch.log debug/am_apks_launch.log 2>/dev/null || echo "no launch log" > debug/am_apks_launch.log
+          cp crash_summary.txt debug/am_apks_crash_summary.log 2>/dev/null || echo "no crash summary" > debug/am_apks_crash_summary.log
+          cp pkglist.log debug/am_apks_pkglist.log 2>/dev/null || echo "no pkg list" > debug/am_apks_pkglist.log
           git config user.name "github-actions"
           git config user.email "actions@github.com"
-          git add debug/am_apks_install.log
+          git add debug/am_apks_install.log debug/am_apks_launch.log debug/am_apks_crash_summary.log debug/am_apks_pkglist.log
           git commit -m "am apks install test"
           git push
