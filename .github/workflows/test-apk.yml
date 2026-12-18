@@ -57,21 +57,21 @@ jobs:
 
       - name: Download APK or .apks from game-mod-menus
         run: |
-          set -x
-          HTTP_CODE=$(curl -s -o resp.json -w "%{http_code}" -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/justaguyLV/game-mod-menus/releases/tags/${{ inputs.apk_release }}")
-          echo "HTTP_CODE=$HTTP_CODE"
-          cat resp.json | head -c 2000
-          echo
-          python3 -c 'import sys,json; d=json.load(open("resp.json")); [print(a["name"], a["id"]) for a in d.get("assets",[])]' > assets_list.txt || echo "PARSE FAILED"
+          set +e
+          curl -s -o resp.json -w "HTTP_CODE=%{http_code}\n" -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/justaguyLV/game-mod-menus/releases/tags/${{ inputs.apk_release }}" > meta.log 2>&1
+          cat meta.log
+          python3 -c 'import sys,json; d=json.load(open("resp.json")); [print(a["name"], a["id"]) for a in d.get("assets",[])]' > assets_list.txt 2>>meta.log
           cat assets_list.txt
           AID=$(grep -E "\.apks?$" assets_list.txt | head -1 | awk '{print $2}')
           NAME=$(grep -E "\.apks?$" assets_list.txt | head -1 | awk '{print $1}')
-          echo "Picked: $NAME ($AID)"
-          if [ -z "$AID" ]; then echo "NO ASSET FOUND -- aborting"; exit 1; fi
-          DL_CODE=$(curl -sL -w "%{http_code}" -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/octet-stream" -o "$NAME" "https://api.github.com/repos/justaguyLV/game-mod-menus/releases/assets/$AID")
-          echo "DL_CODE=$DL_CODE"
-          ls -lh "$NAME" && file "$NAME"
+          echo "Picked: $NAME ($AID)" | tee -a meta.log
+          curl -sL -w "DL_CODE=%{http_code} SIZE=%{size_download}\n" -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/octet-stream" -o "$NAME" "https://api.github.com/repos/justaguyLV/game-mod-menus/releases/assets/$AID" >> meta.log 2>&1
+          cat meta.log
+          ls -lh "$NAME" 2>&1 | tee -a meta.log
+          file "$NAME" 2>&1 | tee -a meta.log
           echo "FILE=$NAME" >> "$GITHUB_ENV"
+          set -e
+          [ -s "$NAME" ] || { echo "DOWNLOADED FILE IS EMPTY/MISSING"; exit 1; }
 
       - name: Install (single APK or split .apks bundle)
         run: |
@@ -105,5 +105,5 @@ jobs:
       - name: Save results to release
         if: always()
         run: |
-          touch full_logcat.txt install.log monkey.log resp.json assets_list.txt
-          gh release upload "${{ inputs.apk_release }}" full_logcat.txt install.log monkey.log resp.json assets_list.txt --clobber --repo justaguyLV/game-mod-menus
+          touch full_logcat.txt install.log monkey.log resp.json assets_list.txt meta.log
+          gh release upload "${{ inputs.apk_release }}" full_logcat.txt install.log monkey.log resp.json assets_list.txt meta.log --clobber --repo justaguyLV/game-mod-menus
