@@ -3,8 +3,11 @@ on:
   workflow_dispatch:
     inputs:
       apk_release:
-        description: "release tag in game-mod-menus to pull APK from"
+        description: "release tag in game-mod-menus to pull APK/.apks from"
         default: "am-frida"
+      package_name:
+        description: "package id to launch after install (for monkey)"
+        default: "com.alightcreative.motion"
 permissions:
   contents: write
 jobs:
@@ -52,35 +55,72 @@ jobs:
           adb shell getprop ro.product.cpu.abilist
           echo "booted"
 
-      - name: Download APK from game-mod-menus
+      - name: Download APK/.apks from game-mod-menus
         run: |
           RESP=$(curl -s -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/justaguyLV/game-mod-menus/releases/tags/${{ inputs.apk_release }}")
-          AID=$(echo "$RESP" | python3 -c "import sys,json; a=[x['id'] for x in json.load(sys.stdin).get('assets',[]) if x['name'].endswith('.apk')]; print(a[0] if a else 848858555)")
-          echo "Asset ID: $AID"
-          curl -sL -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/octet-stream" -o test.apk "https://api.github.com/repos/justaguyLV/game-mod-menus/releases/assets/$AID"
-          ls -lh test.apk && file test.apk
-          unzip -t test.apk > /dev/null && echo "APK zip OK" || echo "APK zip BROKEN"
+          echo "$RESP" | python3 -c "
+import sys,json
+d=json.load(sys.stdin)
+for a in d.get('assets',[]):
+    print(a['name'], a['id'])
+" > assets_list.txt
+          cat assets_list.txt
+          AID=$(grep -E "\.apks?$" assets_list.txt | head -1 | awk '{print $2}')
+          NAME=$(grep -E "\.apks?$" assets_list.txt | head -1 | awk '{print $1}')
+          echo "Picked: $NAME ($AID)"
+          echo "NAME=$NAME" >> "$GITHUB_ENV"
+          curl -sL -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/octet-stream" -o test_dl -"$AID" "https://api.github.com/repos/justaguyLV/game-mod-menus/releases/assets/$AID" 2>&1 || \
+          curl -sL -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/octet-stream" -o test_dl "https://api.github.com/repos/justaguyLV/game-mod-menus/releases/assets/$AID"
+          mv test_dl "$NAME"
+          ls -lh "$NAME" && file "$NAME"
+          echo "FILE=$NAME" >> "$GITHUB_ENV"
 
-      - name: Install via push+pm (bypass streamed install)
+      - name: Install (single APK or split .apks bundle)
         run: |
           adb logcat -c
-          adb push test.apk /data/local/tmp/test.apk
-          echo "=== pm install ==="
-          adb shell pm install -r /data/local/tmp/test.apk 2>&1 | tee install.log
+          if [[ "$FILE" == *.apks ]]; then
+            echo "=== split bundle: extracting and install-multiple ==="
+            mkdir -p splits
+            unzip -o -q "$FILE" -d splits
+            ls -la splits
+            adb push splits/*.apk /data/local/tmp/
+            FILES_ON_DEVICE=""
+            for f in splits/*.apk; do
+              FILES_ON_DEVICE="$FILES_ON_DEVICE /data/local/tmp/$(basename "$f")"
+            done
+            echo "=== adb install-multiple ==="
+            adb shell pm install-create -r > create.log 2>&1
+            cat create.log
+            SESSION=$(grep -oE '[0-9]+' create.log | head -1)
+            echo "session: $SESSION"
+            i=0
+            for f in splits/*.apk; do
+              SZ=$(stat -c %s "$f")
+              adb shell "pm install-write -S $SZ $SESSION part$i /data/local/tmp/$(basename "$f")" 2>&1 | tee -a install.log
+              i=$((i+1))
+            done
+            adb shell "pm install-commit $SESSION" 2>&1 | tee -a install.log
+          else
+            echo "=== single APK: pm install ==="
+            adb push "$FILE" /data/local/tmp/test.apk
+            adb shell pm install -r /data/local/tmp/test.apk 2>&1 | tee install.log
+          fi
           sleep 5
+          echo "=== installed packages matching our app ==="
+          adb shell pm list packages | grep -iE "alightcreative|accarunit" || echo "NOT FOUND IN PACKAGE LIST"
 
       - name: Launch and capture logcat
         run: |
-          adb shell am start -n com.alightcreative.motion/com.alightcreative.app.motion.activities.SplashActivity || adb shell monkey -p com.alightcreative.motion 1 || true
-          sleep 40
+          adb shell monkey -p "${{ inputs.package_name }}" -c android.intent.category.LAUNCHER 1 2>&1 | tee monkey.log || true
+          sleep 45
           adb logcat -d > full_logcat.txt 2>&1
           echo "=== KEY LINES ==="
-          grep -E "FATAL|AndroidRuntime|signal |dlopen|JNI|pairip|satriyaid|libx\b|libfrida|frida" full_logcat.txt | head -80
+          grep -E "FATAL|AndroidRuntime|signal |dlopen|JNI|pairip|satriyaid|ANR|Choreographer|skipped.*frames" full_logcat.txt | head -100
           echo "=== STACK TRACE ==="
           grep -A 60 "FATAL EXCEPTION" full_logcat.txt | head -150
 
       - name: Save results to release
         if: always()
         run: |
-          touch full_logcat.txt install.log
-          gh release upload am-frida full_logcat.txt install.log --clobber --repo justaguyLV/game-mod-menus
+          touch full_logcat.txt install.log monkey.log
+          gh release upload "${{ inputs.apk_release }}" full_logcat.txt install.log monkey.log --clobber --repo justaguyLV/game-mod-menus
