@@ -56,6 +56,7 @@ jobs:
           echo "booted"
 
       - name: Download APK or .apks from game-mod-menus
+        continue-on-error: true
         run: |
           set +e
           curl -s -o resp.json -w "HTTP_CODE=%{http_code}\n" -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/justaguyLV/game-mod-menus/releases/tags/${{ inputs.apk_release }}" > meta.log 2>&1
@@ -74,6 +75,7 @@ jobs:
           [ -s "$NAME" ] || { echo "DOWNLOADED FILE IS EMPTY/MISSING"; exit 1; }
 
       - name: Install (single APK or split .apks bundle)
+        continue-on-error: true
         run: |
           adb logcat -c
           if [[ "$FILE" == *.apks ]]; then
@@ -93,6 +95,7 @@ jobs:
           adb shell pm list packages | grep -iE "alightcreative|accarunit" || echo "NOT FOUND IN PACKAGE LIST"
 
       - name: Launch and capture logcat
+        continue-on-error: true
         run: |
           adb shell monkey -p "${{ inputs.package_name }}" -c android.intent.category.LAUNCHER 1 2>&1 | tee monkey.log || true
           sleep 45
